@@ -1,0 +1,9 @@
+# Entorno virtual
+env/
+
+# Archivo de base de datos local (por seguridad)
+db.sqlite3
+
+# Caché de Python 
+__pycache__/
+*.pyc
