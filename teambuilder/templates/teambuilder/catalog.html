@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Catálogo ZZZ</title>
+</head>
+
+<body>
+    <h1>Catálogo de Agentes</h1>
+    <ul>
+        {% for agent in agents %}
+        <li>{{ agent.name }} - {{ agent.faction.name }}</li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>
