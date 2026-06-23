@@ -1,0 +1,168 @@
+[
+  {
+    "model": "teambuilder.attribute",
+    "pk": 1,
+    "fields": {
+      "name": "Fire"
+    }
+  },
+  {
+    "model": "teambuilder.attribute",
+    "pk": 2,
+    "fields": {
+      "name": "Electric"
+    }
+  },
+  {
+    "model": "teambuilder.attribute",
+    "pk": 3,
+    "fields": {
+      "name": "Ice"
+    }
+  },
+  {
+    "model": "teambuilder.attribute",
+    "pk": 4,
+    "fields": {
+      "name": "Physical"
+    }
+  },
+  {
+    "model": "teambuilder.attribute",
+    "pk": 5,
+    "fields": {
+      "name": "Ether"
+    }
+  },
+  {
+    "model": "teambuilder.specialty",
+    "pk": 1,
+    "fields": {
+      "name": "Attack"
+    }
+  },
+  {
+    "model": "teambuilder.specialty",
+    "pk": 2,
+    "fields": {
+      "name": "Stun"
+    }
+  },
+  {
+    "model": "teambuilder.specialty",
+    "pk": 3,
+    "fields": {
+      "name": "Anomaly"
+    }
+  },
+  {
+    "model": "teambuilder.specialty",
+    "pk": 4,
+    "fields": {
+      "name": "Support"
+    }
+  },
+  {
+    "model": "teambuilder.specialty",
+    "pk": 5,
+    "fields": {
+      "name": "Defense"
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 1,
+    "fields": {
+      "name": "Cunning Hares",
+      "description": "A group of jack-of-all-trades doing odd jobs."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 2,
+    "fields": {
+      "name": "Belobog Heavy Industries",
+      "description": "An industrial group focusing on heavy machinery and construction."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 3,
+    "fields": {
+      "name": "Victoria Housekeeping",
+      "description": "An agency offering top-class housekeeping services."
+    }
+  },
+  {
+    "model": "teambuilder.agent",
+    "pk": 1,
+    "fields": {
+      "name": "Anby Demara",
+      "rank": "A",
+      "faction": 1,
+      "attribute": 2,
+      "specialty": 2,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "teambuilder.agent",
+    "pk": 2,
+    "fields": {
+      "name": "Nicole Demara",
+      "rank": "A",
+      "faction": 1,
+      "attribute": 5,
+      "specialty": 4,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "teambuilder.agent",
+    "pk": 3,
+    "fields": {
+      "name": "Billy Kid",
+      "rank": "A",
+      "faction": 1,
+      "attribute": 4,
+      "specialty": 1,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "teambuilder.agent",
+    "pk": 4,
+    "fields": {
+      "name": "Ellen Joe",
+      "rank": "S",
+      "faction": 3,
+      "attribute": 3,
+      "specialty": 1,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "teambuilder.agent",
+    "pk": 5,
+    "fields": {
+      "name": "Von Lycaon",
+      "rank": "S",
+      "faction": 3,
+      "attribute": 3,
+      "specialty": 2,
+      "image_url": ""
+    }
+  },
+  {
+    "model": "teambuilder.agent",
+    "pk": 6,
+    "fields": {
+      "name": "Koleda Belobog",
+      "rank": "S",
+      "faction": 2,
+      "attribute": 1,
+      "specialty": 2,
+      "image_url": ""
+    }
+  }
+]
