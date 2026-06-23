@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simulador de Equipos</title>
+</head>
+
+<body>
+    <h1>Elige 3 Agentes</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {% for agent in agents %}
+        <label>
+            <input type="checkbox" name="agents" value="{{ agent.id }}">
+            {{ agent.name }}
+        </label><br>
+        {% endfor %}
+        <button type="submit">Generar Equipo</button>
+    </form>
+</body>
+
+</html>
