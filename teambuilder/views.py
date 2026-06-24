@@ -1,8 +1,32 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login as auth_login, logout as auth_logout
 from .models import Agent, UserCharacter
 from .utils import get_best_teams
+
+# Vista de Registro
+def register(request):
+    if request.user.is_authenticated:
+        return redirect('agent_catalog')
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            auth_login(request, user)
+            messages.success(request, f"¡Registro exitoso! Bienvenido, {user.username}.")
+            return redirect('agent_catalog')
+    else:
+        form = UserCreationForm()
+    return render(request, 'teambuilder/register.html', {'form': form})
+
+# Vista de Logout personalizada
+def custom_logout(request):
+    auth_logout(request)
+    messages.info(request, "Has cerrado sesión correctamente.")
+    return redirect('agent_catalog')
+
 
 # Vista 1: Catálogo Público
 def agent_catalog(request):
@@ -28,8 +52,11 @@ def guest_simulator(request):
 def user_collection(request):
     if request.method == 'POST':
         owned_ids = request.POST.getlist('owned_agents')
-        # Limpiar la colección actual y actualizar con los nuevos checks
+        
+        # 1. Ponemos en False todos los personajes del usuario actual para resetear
         UserCharacter.objects.filter(user=request.user).update(owned=False)
+        
+        # 2. Activamos como 'owned=True' únicamente los IDs que el usuario marcó en el formulario
         for agent_id in owned_ids:
             UserCharacter.objects.update_or_create(
                 user=request.user, agent_id=agent_id, defaults={'owned': True}
@@ -37,9 +64,16 @@ def user_collection(request):
         messages.success(request, "Colección actualizada con éxito.")
         return redirect('user_collection')
 
-    agents = Agent.objects.all()
+    # Pasamos TODOS los agentes del juego para que aparezcan en la lista de opciones
+    agents = Agent.objects.select_related('faction', 'attribute', 'specialty').all()
+    
+    # Extraemos una lista limpia de IDs de los agentes que ya son del usuario (ej: [1, 3, 4])
     user_chars = UserCharacter.objects.filter(user=request.user, owned=True).values_list('agent_id', flat=True)
-    return render(request, 'teambuilder/collection.html', {'agents': agents, 'user_chars': user_chars})
+    
+    return render(request, 'teambuilder/collection.html', {
+        'agents': agents, 
+        'user_chars': user_chars
+    })
 
 # Vista 4: Generador de Equipos Automatizado
 @login_required

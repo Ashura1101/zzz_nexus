@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte de Simulación - ZZZ Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --panel: #131316;
+    --line: #2a2a2f;
+    --yellow: #f5d90a;
+    --magenta: #ff3864;
+    --cyan: #3ad6d9;
+    --text: #f0eee6;
+    --muted: #8a8a93;
+    --success: #3ad974;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image: radial-gradient(circle, rgba(245,217,10,0.05) 1px, transparent 1px);
+    background-size: 14px 14px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    padding: 32px 24px 60px;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .channel {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+
+  header {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    box-shadow: 6px 6px 0 var(--yellow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 30px;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  h1 span { color: var(--yellow); }
+
+  .subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 6px 0 0;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-nav {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-nav:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+
+  /* --- CUADRO SUMMARY RESUMEN TOTAL --- */
+  .summary-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 24px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    position: relative;
+  }
+
+  .summary-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 36px;
+    color: var(--yellow);
+    line-height: 1;
+  }
+
+  .stat-status {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-active { color: var(--success); }
+  .status-inactive { color: var(--magenta); }
+
+  /* --- CUADRÍCULA DE AGENTES --- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px;
+    position: relative;
+  }
+
+  .card .rank {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 14px;
+    z-index: 2;
+  }
+  .card .rank.s { color: var(--yellow); }
+  .card .rank.a { color: var(--cyan); }
+
+  .card .portrait {
+    width: calc(100% + 40px);
+    aspect-ratio: 1 / 1;
+    background: #0e0e11;
+    border-bottom: 1px solid var(--line);
+    margin: -20px -20px 16px;
+    overflow: hidden;
+  }
+
+  .card .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card .portrait.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .card .name {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+    line-height: 1.15;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 8px;
+  }
+
+  .card dl {
+    margin: 0 0 16px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 12px;
+    font-size: 13px;
+  }
+
+  .card dt {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    align-self: center;
+  }
+
+  .card dd { margin: 0; color: var(--text); font-weight: 500; }
+
+  /* --- BADGE DE PASIVA SINERGIA --- */
+  .passive-badge {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .passive-badge.active {
+    background: rgba(58, 217, 116, 0.06);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .passive-badge.inactive {
+    background: rgba(255, 56, 100, 0.04);
+    border-color: var(--magenta);
+    color: var(--muted);
+  }
+
+  /* --- ALERTAS Y NOTIFICACIONES --- */
+  .messages {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    background: rgba(255, 56, 100, 0.1);
+    border: 1px solid var(--magenta);
+    color: var(--magenta);
+    padding: 12px 20px;
+    margin-bottom: 24px;
+    list-style: none;
+  }
+
+  .empty-panel {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    padding: 48px;
+    text-align: center;
+    background: var(--panel);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="channel">
+      <span>NX-04 // DIÁGNOSTICO_DE_LOGÍSTICA</span>
+      <span>ESTADO: EVALUACIÓN_COMPLETA</span>
+    </div>
+
+    <header>
+      <div>
+        <h1>Reporte de <span>Simulación</span></h1>
+        <p class="subtitle">Análisis matemático y estratégico del escuadrón</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn-nav" href="{% url 'guest_simulator' %}">🔄 Simular Otro</a>
+        <a class="btn-nav" href="{% url 'agent_catalog' %}">📂 Catálogo</a>
+      </div>
+    </header>
+
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li>🚨 {{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if teams %}
+      {% with team=teams.0 %}
+      
+      <div class="summary-panel">
+        <div class="summary-stat">
+          <span class="stat-label">Rendimiento Operativo</span>
+          <span class="stat-value">{{ team.total_score }} <span style="font-size: 16px; color: var(--muted);">PTS</span></span>
+        </div>
+        <div class="summary-stat">
+          <span class="stat-label">Balance de Roles</span>
+          <div class="stat-status">
+            {% if team.role_balance_active %}
+              <span class="status-active">✅ ACTIVO COMPATIBLE (+15 PTS)</span>
+            {% else %}
+              <span class="status-inactive">❌ INCOMPATIBLE (ATK + STUN INCOMPLETO)</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <h2 style="font-family: 'Archivo Black', sans-serif; font-size: 18px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">Composición del Escuadrón</h2>
+
+      <div class="grid">
+        {% for agent in team.agents %}
+        <div class="card">
+          <span class="rank {% if agent.rank == 'S' %}s{% else %}a{% endif %}">{{ agent.rank }}</span>
+          
+          {% if agent.image %}
+          <div class="portrait">
+            <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
+          </div>
+          {% else %}
+          <div class="portrait placeholder">SIN IMAGEN</div>
+          {% endif %}
+          
+          <p class="name">{{ agent.name }}</p>
+          
+          <dl>
+            <dt>Facción</dt>
+            <dd>{{ agent.faction.name }}</dd>
+            <dt>Atributo</dt>
+            <dd>{{ agent.attribute.name }}</dd>
+            <dt>Especialidad</dt>
+            <dd>{{ agent.specialty.name }}</dd>
+          </dl>
+
+          {% if forloop.counter0 == 0 %}
+            {% if team.synergies_active.0 %}
+              <div class="passive-badge active"><span>Habilidad Pasiva</span> <span>✅ Activa (+10)</span></div>
+            {% else %}
+              <div class="passive-badge inactive"><span>Habilidad Pasiva</span> <span>❌ Inactiva (+0)</span></div>
+            {% endif %}
+          {% elif forloop.counter0 == 1 %}
+            {% if team.synergies_active.1 %}
+              <div class="passive-badge active"><span>Habilidad Pasiva</span> <span>✅ Activa (+10)</span></div>
+            {% else %}
+              <div class="passive-badge inactive"><span>Habilidad Pasiva</span> <span>❌ Inactiva (+0)</span></div>
+            {% endif %}
+          {% elif forloop.counter0 == 2 %}
+            {% if team.synergies_active.2 %}
+              <div class="passive-badge active"><span>Habilidad Pasiva</span> <span>✅ Activa (+10)</span></div>
+            {% else %}
+              <div class="passive-badge inactive"><span>Habilidad Pasiva</span> <span>❌ Inactiva (+0)</span></div>
+            {% endif %}
+          {% endif %}
+
+        </div>
+        {% endfor %}
+      </div>
+      
+      {% endwith %}
+    {% else %}
+      <div class="empty-panel">
+        <p>⚠️ No se pudo simular ningún equipo válido con los agentes seleccionados o faltan parámetros en el POST.</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro - ZZZ Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --panel: #131316;
+    --line: #2a2a2f;
+    --yellow: #f5d90a;
+    --magenta: #ff3864;
+    --text: #f0eee6;
+    --muted: #8a8a93;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle, rgba(245,217,10,0.08) 1px, transparent 1px);
+    background-size: 14px 14px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .frame {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+  }
+
+  .channel {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+
+  .channel .live {
+    color: var(--magenta);
+  }
+
+  .channel .live::before {
+    content: "●";
+    margin-right: 6px;
+    animation: blink 1.4s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 36px 32px 32px;
+    position: relative;
+    box-shadow: 6px 6px 0 var(--magenta);
+  }
+
+  h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 28px;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+    letter-spacing: 0.01em;
+  }
+
+  h1 span {
+    color: var(--yellow);
+  }
+
+  .subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 28px;
+    letter-spacing: 0.04em;
+  }
+
+  ul.messages {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  ul.messages li {
+    font-size: 13px;
+    border-left: 3px solid var(--magenta);
+    background: rgba(255,56,100,0.08);
+    padding: 10px 12px;
+    color: var(--text);
+  }
+
+  form p { margin: 0 0 18px; }
+
+  form label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  form input {
+    width: 100%;
+    background: #0e0e11;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    padding: 11px 12px;
+    transition: border-color 0.15s ease;
+  }
+
+  form input:focus {
+    outline: none;
+    border-color: var(--yellow);
+  }
+
+  form input::placeholder {
+    color: #4a4a52;
+  }
+
+  form .helptext {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  .errorlist {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    color: var(--magenta);
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    background: var(--yellow);
+    color: #0a0a0c;
+    border: none;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 14px;
+    margin-top: 6px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  button[type="submit"]:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 2px 2px 0 var(--magenta);
+  }
+
+  button[type="submit"]:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  button[type="submit"]:focus-visible {
+    outline: 2px solid var(--magenta);
+    outline-offset: 2px;
+  }
+
+  .links {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .links a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--yellow);
+  }
+
+  .links a:hover {
+    color: var(--yellow);
+  }
+
+  .links a:focus-visible {
+    outline: 2px solid var(--magenta);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .channel .live::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="channel">
+      <span>NX-02 // ALTA_DE_AGENTE</span>
+      <span class="live">EN LÍNEA</span>
+    </div>
+
+    <div class="panel">
+      <h1>Crear<br><span>Cuenta</span></h1>
+      <p class="subtitle">Regístrate para gestionar tu colección en New Eridu</p>
+
+      {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Registrarse</button>
+      </form>
+
+      <div class="links">
+        <span>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión aquí</a></span>
+        <span><a href="{% url 'agent_catalog' %}">← Volver al catálogo</a></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -70,7 +71,14 @@ TEMPLATES = [
 ]
 
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+# Esto le dice a Django que busque en la carpeta 'static' de la raíz
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
+# Ruta en tu computadora donde se guardarán físicamente las imágenes subidas
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 WSGI_APPLICATION = 'zzz_nexus.wsgi.application'
 
@@ -126,3 +134,9 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Authentication configuration
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'agent_catalog'
+LOGOUT_REDIRECT_URL = 'agent_catalog'
+

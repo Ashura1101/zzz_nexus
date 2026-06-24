@@ -30,7 +30,7 @@ class Agent(models.Model):
     faction = models.ForeignKey(Faction, on_delete=models.CASCADE, related_name='agents')
     attribute = models.ForeignKey(Attribute, on_delete=models.CASCADE, related_name='agents')
     specialty = models.ForeignKey(Specialty, on_delete=models.CASCADE, related_name='agents')
-    image_url = models.URLField(blank=True)
+    image = models.ImageField(upload_to='agents/', blank=True, null=True)
 
     def __str__(self):
         return f"{self.name} ({self.rank})"

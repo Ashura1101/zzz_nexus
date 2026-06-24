@@ -21,6 +21,8 @@ class AgentAdmin(admin.ModelAdmin):
     list_display = ('name', 'rank', 'faction', 'attribute', 'specialty')
     list_filter = ('rank', 'faction', 'attribute', 'specialty')
     search_fields = ('name',)
+    # Esto te permite cambiar el Rango o la Facción directamente desde la lista general:
+    list_editable = ('rank', 'faction', 'attribute', 'specialty')
 
 @admin.register(UserCharacter)
 class UserCharacterAdmin(admin.ModelAdmin):

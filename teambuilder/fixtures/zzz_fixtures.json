@@ -102,7 +102,7 @@
       "faction": 1,
       "attribute": 2,
       "specialty": 2,
-      "image_url": ""
+      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=AD"
     }
   },
   {
@@ -114,7 +114,7 @@
       "faction": 1,
       "attribute": 5,
       "specialty": 4,
-      "image_url": ""
+      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=ND"
     }
   },
   {
@@ -126,7 +126,7 @@
       "faction": 1,
       "attribute": 4,
       "specialty": 1,
-      "image_url": ""
+      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=BK"
     }
   },
   {
@@ -138,7 +138,7 @@
       "faction": 3,
       "attribute": 3,
       "specialty": 1,
-      "image_url": ""
+      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=EJ"
     }
   },
   {
@@ -150,7 +150,7 @@
       "faction": 3,
       "attribute": 3,
       "specialty": 2,
-      "image_url": ""
+      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=VL"
     }
   },
   {
@@ -162,7 +162,7 @@
       "faction": 2,
       "attribute": 1,
       "specialty": 2,
-      "image_url": ""
+      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=KB"
     }
   }
 ]

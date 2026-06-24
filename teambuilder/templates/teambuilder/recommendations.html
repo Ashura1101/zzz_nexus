@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recomendaciones de Equipo - ZZZ Nexus</title>
+</head>
+<body>
+    <h1>Recomendaciones de Equipo Automatizadas</h1>
+
+    {% if messages %}
+    <ul>
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <p>Bienvenido, {{ user.username }}. Basado en tu colección, estas son las mejores combinaciones de equipos (máximo 5):</p>
+
+    {% if teams %}
+        <ol>
+            {% for team in teams %}
+            <li>
+                <h3>Equipo #{{ forloop.counter }} - Puntaje: {{ team.total_score }} pts</h3>
+                <p><strong>Balance de Rol (Attack + Stun):</strong> 
+                    {% if team.role_balance_active %}✅ Activo (+15 pts){% else %}❌ Inactivo (+0 pts){% endif %}
+                </p>
+                <h4>Miembros:</h4>
+                <ul>
+                    {% for agent in team.agents %}
+                    <li>
+                        <strong>{{ agent.name }}</strong> ({{ agent.rank }}) - 
+                        {{ agent.faction.name }} | {{ agent.attribute.name }} | {{ agent.specialty.name }}
+                        <br>
+                        <em>Sinergia de Habilidad Pasiva:</em> 
+                        {% if forloop.counter0 == 0 %}
+                            {% if team.synergies_active.0 %}✅ Activa (+10 pts){% else %}❌ Inactiva (+0 pts){% endif %}
+                        {% elif forloop.counter0 == 1 %}
+                            {% if team.synergies_active.1 %}✅ Activa (+10 pts){% else %}❌ Inactiva (+0 pts){% endif %}
+                        {% elif forloop.counter0 == 2 %}
+                            {% if team.synergies_active.2 %}✅ Activa (+10 pts){% else %}❌ Inactiva (+0 pts){% endif %}
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                <hr>
+            </li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p>No tienes suficientes agentes (necesitas al menos 3) en tu colección para generar recomendaciones.</p>
+    {% endif %}
+
+    <p><a href="{% url 'user_collection' %}">Editar mi colección</a></p>
+    <p><a href="{% url 'agent_catalog' %}">Volver al catálogo</a></p>
+</body>
+</html>
