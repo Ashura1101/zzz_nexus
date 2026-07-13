@@ -1,0 +1,299 @@
+/* ═══════════════════════════════════════════════════════════════
+   ZZZ NEXUS — CSS ESPECÍFICO: REPORTE
+   ═══════════════════════════════════════════════════════════════ */
+
+:root { --theme-color: var(--yellow); }
+
+.channel .live { display: none; }
+
+/* Panel resumen */
+.summary-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+.summary-cell {
+  background: var(--panel);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cell-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.cell-score {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--yellow);
+  letter-spacing: -0.02em;
+}
+
+.cell-score sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+  vertical-align: baseline;
+  margin-left: 4px;
+}
+
+/* Roles */
+.role-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.role-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.role-tag.ok   { color: var(--success);  border-color: rgba(58,217,116,0.35); background: rgba(58,217,116,0.05); }
+.role-tag.fail { color: var(--magenta);  border-color: rgba(255,56,100,0.3);  background: rgba(255,56,100,0.04); }
+
+/* Sinergias */
+.synergy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.synergy-chip {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  background: rgba(58,214,217,0.07);
+  border: 1px solid rgba(58,214,217,0.3);
+  color: var(--cyan);
+}
+
+/* Desglose */
+.breakdown-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.bd-item { display: flex; flex-direction: column; gap: 2px; }
+
+.bd-val {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 22px;
+  color: var(--text);
+  line-height: 1;
+}
+
+.bd-key {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+/* Guardado */
+.save-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.save-box input[type="text"] {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  padding: 9px 10px;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.save-box input[type="text"]:focus { border-color: var(--cyan); }
+.save-box input[type="text"]::placeholder { color: var(--muted); }
+
+.btn-save {
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 9px 12px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-save:hover { background: var(--cyan); color: #000; }
+
+.save-locked {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.save-locked-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.save-locked-desc {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+.btn-login {
+  display: block;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(255,56,100,0.5);
+  color: var(--magenta);
+  padding: 8px;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-login:hover { background: var(--magenta); color: #fff; }
+
+/* Eyebrow de sección */
+.section-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Grid de reporte */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.report-grid .card .portrait {
+  aspect-ratio: 4 / 3;
+}
+
+.report-grid .card .name {
+  font-size: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+
+/* Habilidad adicional */
+.ability-block {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.ability-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ability-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+
+.ability-state {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.ability-state.on  { color: var(--success); }
+.ability-state.off { color: var(--muted); }
+
+.ability-cond {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.4;
+}
+
+.ability-desc {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--success);
+  line-height: 1.5;
+  margin-top: 8px;
+  border-left: 2px solid rgba(58,217,116,0.3);
+  padding-left: 8px;
+}
+
+/* Panel vacío */
+.empty-panel {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  padding: 64px 32px;
+  text-align: center;
+  background: var(--panel);
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}

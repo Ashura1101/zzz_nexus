@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="{{ MEDIA_URL }}favicon.png">
 <title>Iniciar Sesión - ZZZ Nexus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+
 <style>
   :root {
     --bg: #0a0a0c;
@@ -13,18 +16,17 @@
     --line: #2a2a2f;
     --yellow: #f5d90a;
     --magenta: #ff3864;
+    --green: #1d9e75;
     --text: #f0eee6;
     --muted: #8a8a93;
   }
 
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    margin: 0;
     min-height: 100vh;
     background: var(--bg);
-    background-image:
-      radial-gradient(circle, rgba(245,217,10,0.08) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(245,217,10,0.08) 1px, transparent 1px);
     background-size: 14px 14px;
     color: var(--text);
     font-family: 'Inter', sans-serif;
@@ -34,6 +36,7 @@
     padding: 24px;
   }
 
+  /* ─── FRAME ──────────────────────────── */
   .frame {
     width: 100%;
     max-width: 420px;
@@ -42,7 +45,7 @@
 
   .channel {
     font-family: 'Space Mono', monospace;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.15em;
     color: var(--muted);
     display: flex;
@@ -51,21 +54,15 @@
     padding: 0 2px;
   }
 
-  .channel .live {
-    color: var(--magenta);
-  }
-
-  .channel .live::before {
+  .live { color: var(--magenta); }
+  .live::before {
     content: "●";
     margin-right: 6px;
     animation: blink 1.4s infinite;
   }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-  }
-
+  /* ─── PANEL ───────────────────────────── */
   .panel {
     background: var(--panel);
     border: 1px solid var(--line);
@@ -76,34 +73,31 @@
 
   h1 {
     font-family: 'Archivo Black', sans-serif;
-    font-size: 28px;
+    font-size: 26px;
     line-height: 1.05;
     text-transform: uppercase;
-    margin: 0 0 4px;
+    color: var(--text);
     letter-spacing: 0.01em;
+    margin-bottom: 4px;
   }
-
-  h1 span {
-    color: var(--yellow);
-  }
+  h1 span { color: var(--yellow); }
 
   .subtitle {
     font-family: 'Space Mono', monospace;
-    font-size: 12px;
+    font-size: 11px;
     color: var(--muted);
-    margin: 0 0 28px;
     letter-spacing: 0.04em;
+    margin-bottom: 28px;
   }
 
+  /* ─── MENSAJES DJANGO ─────────────────── */
   ul.messages {
     list-style: none;
-    margin: 0 0 20px;
-    padding: 0;
+    margin-bottom: 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-
   ul.messages li {
     font-size: 13px;
     border-left: 3px solid var(--magenta);
@@ -112,77 +106,179 @@
     color: var(--text);
   }
 
-  form p { margin: 0 0 18px; }
+  /* ─── CAMPO ───────────────────────────── */
+  .field { margin-bottom: 20px; }
 
-  form label {
-    display: block;
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-family: 'Space Mono', monospace;
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
-  form input {
+  /* Chip "O CORREO" junto al label */
+  .label-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--yellow);
+    border: 1px solid rgba(245,217,10,0.4);
+    padding: 1px 6px;
+    text-transform: uppercase;
+  }
+
+  .input-wrap { position: relative; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
     width: 100%;
     background: #0e0e11;
     border: 1px solid var(--line);
     color: var(--text);
     font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    padding: 11px 12px;
-    transition: border-color 0.15s ease;
-  }
-
-  form input:focus {
+    font-size: 14px;
+    padding: 11px 42px 11px 12px;
+    transition: border-color 0.15s;
     outline: none;
-    border-color: var(--yellow);
   }
+  input::placeholder { color: #3a3a42; }
+  input:focus { border-color: var(--yellow); }
+  input.valid   { border-color: var(--green); }
+  input.invalid { border-color: var(--magenta); }
 
-  form input::placeholder {
-    color: #4a4a52;
+  /* Icono de estado */
+  .ico-state {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
   }
+  .ico-state.show { opacity: 1; }
+  .ico-state.ok  { color: var(--green); }
+  .ico-state.err { color: var(--magenta); }
 
+  /* Toggle ver contraseña */
+  .toggle-pass {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1;
+    transition: color 0.15s;
+  }
+  .toggle-pass:hover { color: var(--yellow); }
+
+  /* Hint */
+  .hint {
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    margin-top: 5px;
+    min-height: 14px;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .hint.ok  { color: var(--green); }
+  .hint.err { color: var(--magenta); }
+
+  /* Errores Django */
   .errorlist {
     list-style: none;
-    margin: 6px 0 0;
-    padding: 0;
+    margin-top: 6px;
     color: var(--magenta);
-    font-size: 12px;
+    font-size: 11px;
     font-family: 'Space Mono', monospace;
   }
 
+  /* ─── RECORDARME ──────────────────────── */
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .remember input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    accent-color: var(--yellow);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .remember span {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ─── BOTÓN SUBMIT ────────────────────── */
   button[type="submit"] {
     width: 100%;
     background: var(--yellow);
     color: #0a0a0c;
     border: none;
     font-family: 'Archivo Black', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     padding: 14px;
-    margin-top: 6px;
     cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    transition: transform 0.1s, box-shadow 0.1s;
+    position: relative;
+    overflow: hidden;
   }
-
   button[type="submit"]:hover {
     transform: translate(-2px, -2px);
     box-shadow: 2px 2px 0 var(--magenta);
   }
-
   button[type="submit"]:active {
-    transform: translate(0, 0);
+    transform: translate(0,0);
     box-shadow: none;
   }
-
   button[type="submit"]:focus-visible {
     outline: 2px solid var(--magenta);
     outline-offset: 2px;
   }
+  button[type="submit"]:disabled {
+    background: #3a3a2a;
+    color: #6a6a52;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
 
+  /* Barra de progreso */
+  .prog {
+    display: none;
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    background: var(--magenta);
+    width: 0;
+    transition: width 0.5s;
+  }
+  .submitting .prog { display: block; }
+
+  /* ─── LINKS ───────────────────────────── */
   .links {
     margin-top: 24px;
     padding-top: 20px;
@@ -190,60 +286,354 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
   }
-
   .links a {
     color: var(--text);
     text-decoration: none;
     border-bottom: 1px solid var(--yellow);
   }
-
-  .links a:hover {
-    color: var(--yellow);
-  }
-
+  .links a:hover { color: var(--yellow); }
   .links a:focus-visible {
     outline: 2px solid var(--magenta);
     outline-offset: 2px;
   }
 
+  /* ─── BOTÓN IDIOMA ────────────────────── */
+  #language-toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #language-toggle-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+
   @media (prefers-reduced-motion: reduce) {
-    .channel .live::before { animation: none; }
+    .live::before { animation: none; }
   }
 </style>
 </head>
 <body>
-  <div class="frame">
-    <div class="channel">
-      <span>NX-01 // ACCESO_TERMINAL</span>
-      <span class="live">EN LÍNEA</span>
-    </div>
 
-    <div class="panel">
-      <h1>Iniciar<br><span>Sesión</span></h1>
-      <p class="subtitle">Verifica tus credenciales para entrar a New Eridu</p>
+<div class="frame">
+  <div class="channel">
+    <span>NX-01 // ACCESO_TERMINAL</span>
+    <span class="live" data-i18n="EN LÍNEA">EN LÍNEA</span>
+  </div>
 
-      {% if messages %}
-      <ul class="messages">
-        {% for message in messages %}
-        <li>{{ message }}</li>
-        {% endfor %}
-      </ul>
-      {% endif %}
+  <div class="panel">
+    <h1><span data-i18n="Iniciar Sesión">Iniciar Sesión</span></h1> 
+    <p class="subtitle" data-i18n="Verifica tus credenciales para entrar a Nueva Eridu">Verifica tus credenciales para entrar a Nueva Eridu</p>
 
-      <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Entrar</button>
-      </form>
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+      <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
 
-      <div class="links">
-        <span>¿No tienes cuenta? <a href="{% url 'register' %}">Regístrate aquí</a></span>
-        <span><a href="{% url 'agent_catalog' %}">← Volver al catálogo</a></span>
+    <form method="post" id="login-form" novalidate>
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">
+          <i class="ti ti-user" aria-hidden="true" style="font-size:12px"></i>
+          <span data-i18n="Nombre de usuario">Nombre de usuario</span>
+          <span class="label-badge" data-i18n="o correo">o correo</span>
+        </label>
+        <div class="input-wrap">
+          <input type="text"
+                 name="{{ form.username.html_name }}"
+                 id="{{ form.username.id_for_label }}"
+                 placeholder="Usuario o correo electrónico"
+                 data-i18n-placeholder="Usuario o correo electrónico"
+                 autocomplete="username"
+                 autocapitalize="none"
+                 spellcheck="false"
+                 required>
+          <span class="ico-state" id="ico-user" aria-hidden="true"></span>
+        </div>
+        <div class="hint" id="hint-user"></div>
+        {% if form.username.errors %}
+        <ul class="errorlist">
+          {% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+        {% endif %}
       </div>
+
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">
+          <i class="ti ti-lock" aria-hidden="true" style="font-size:12px"></i>
+          <span data-i18n="Contraseña">Contraseña</span>
+        </label>
+        <div class="input-wrap">
+          <input type="password"
+                 name="{{ form.password.html_name }}"
+                 id="{{ form.password.id_for_label }}"
+                 placeholder="Introduce tu contraseña"
+                 data-i18n-placeholder="Introduce tu contraseña"
+                 autocomplete="current-password"
+                 required>
+          <button class="toggle-pass" type="button" id="tog-pass" aria-label="Mostrar contraseña">
+            <i class="ti ti-eye" id="ico-eye"></i>
+          </button>
+        </div>
+        <div class="hint" id="hint-pass"></div>
+        {% if form.password.errors %}
+        <ul class="errorlist">
+          {% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+
+      <label class="remember" for="remember-me">
+        <input type="checkbox" id="remember-me" name="remember_me">
+        <span data-i18n="Recordar sesión">Recordar sesión</span>
+      </label>
+
+      <button type="submit" id="submit-btn" disabled>
+        <span data-i18n="Entrar">Entrar</span>
+        <div class="prog" id="prog-bar"></div>
+      </button>
+    </form>
+
+    <div class="links">
+      <span><span data-i18n="¿No tienes cuenta?">¿No tienes cuenta?</span> <a href="{% url 'register' %}" data-i18n="Regístrate aquí">Regístrate aquí</a></span>
+      <span><a href="{% url 'agent_catalog' %}">← <span data-i18n="Volver al catálogo">Volver al catálogo</span></a></span>
     </div>
   </div>
+</div>
+
+<!-- BOTÓN IDIOMA -->
+<button type="button" id="language-toggle-btn">
+  <i class="ti ti-language" aria-hidden="true"></i> <span>EN</span>
+</button>
+
+{% load static %}
+<script src="{% static 'teambuilder/js/i18n.js' %}"></script>
+<script src="{% static 'teambuilder/js/i18n-game.js' %}"></script>
+<script src="{% static 'teambuilder/js/i18n-init.js' %}"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  // 1. SINCRONIZACIÓN INMEDIATA (Previene parpadeos de la UI)
+  var savedLang = localStorage.getItem('i18n_lang') || 'es';
+  
+  if (window.i18n) {
+    window.i18n.current = savedLang;
+    if (typeof window.i18n.setLang === 'function') {
+      window.i18n.setLang(savedLang);
+    }
+  }
+  document.getElementById('html-root')?.setAttribute('lang', savedLang);
+
+  const $ = id => document.getElementById(id);
+
+  /* ── Refs ─────────────────────────────── */
+  const fUser    = $('id_username');
+  const fPass    = $('id_password');
+  const icoUser  = $('ico-user');
+  const hintUser = $('hint-user');
+  const hintPass = $('hint-pass');
+  const submitBtn = $('submit-btn');
+
+  /* ── Helpers ──────────────────────────── */
+  const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  /* Estado — botón desactivado hasta que ambos campos sean válidos */
+  const ok = { user: false, pass: false };
+  const check = () => { submitBtn.disabled = !(ok.user && ok.pass); };
+
+  function setInput(input, state) {
+    input.className = state || '';
+  }
+
+  function setIco(ico, state) {
+    if (!state) { ico.className = 'ico-state'; ico.innerHTML = ''; return; }
+    ico.className = 'ico-state show ' + state;
+    ico.innerHTML = state === 'ok'
+      ? '<i class="ti ti-check" aria-hidden="true"></i>'
+      : '<i class="ti ti-x"    aria-hidden="true"></i>';
+  }
+
+  /* ── Campo usuario/correo ─────────────── */
+  fUser && fUser.addEventListener('input', () => {
+    const v = fUser.value.trim();
+    if (!v) {
+      setInput(fUser, ''); setIco(icoUser, '');
+      hintUser.textContent = '';
+      hintUser.className = 'hint';
+      ok.user = false; check(); return;
+    }
+
+    const isEmail = RE_EMAIL.test(v);
+    const looksLikeEmail = v.includes('@');
+
+    if (looksLikeEmail) {
+      if (isEmail) {
+        setInput(fUser, 'valid'); setIco(icoUser, 'ok');
+        // Usa tu función de traducción global (ej: window.i18n.t)
+        hintUser.textContent = window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t('✓ Correo electrónico válido') : '✓ Correo electrónico válido';
+        hintUser.className = 'hint ok';
+        ok.user = true;
+      } else {
+        setInput(fUser, 'invalid'); setIco(icoUser, 'err');
+        hintUser.textContent = window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t('Completa tu dirección de correo') : 'Completa tu dirección de correo';
+        hintUser.className = 'hint err';
+        ok.user = false;
+      }
+    } else {
+      if (v.length >= 3) {
+        setInput(fUser, 'valid'); setIco(icoUser, 'ok');
+        hintUser.textContent = window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t('✓ Nombre de usuario') : '✓ Nombre de usuario';
+        hintUser.className = 'hint ok';
+        ok.user = true;
+      } else {
+        setInput(fUser, ''); setIco(icoUser, '');
+        hintUser.textContent = window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t('Mínimo 3 caracteres') : 'Mínimo 3 caracteres';
+        hintUser.className = 'hint';
+        ok.user = false;
+      }
+    }
+    check();
+  });
+
+  /* ── Campo contraseña ─────────────────── */
+  fPass && fPass.addEventListener('input', () => {
+    const v = fPass.value;
+    if (!v) {
+      setInput(fPass, '');
+      hintPass.textContent = '';
+      hintPass.className = 'hint';
+      ok.pass = false;
+    } else if (v.length < 4) {
+      setInput(fPass, 'invalid');
+      hintPass.textContent = window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t('Contraseña demasiado corta') : 'Contraseña demasiado corta';
+      hintPass.className = 'hint err';
+      ok.pass = false;
+    } else {
+      setInput(fPass, 'valid');
+      hintPass.textContent = '';
+      hintPass.className = 'hint';
+      ok.pass = true;
+    }
+    check();
+  });
+
+  /* ── Toggle mostrar/ocultar contraseña ── */
+  const togPass = $('tog-pass');
+  togPass && togPass.addEventListener('click', () => {
+    const hidden = fPass.type === 'password';
+    fPass.type = hidden ? 'text' : 'password';
+    $('ico-eye').className = hidden ? 'ti ti-eye-off' : 'ti ti-eye';
+    togPass.setAttribute('aria-label', hidden ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  });
+
+  /* ── Animación al enviar ──────────────── */
+  const form = $('login-form');
+  form && form.addEventListener('submit', () => {
+    submitBtn.classList.add('submitting');
+    const prog = $('prog-bar');
+    prog.style.width = '0%';
+    requestAnimationFrame(() => {
+      prog.style.width = '70%';
+      setTimeout(() => { prog.style.width = '100%'; }, 350);
+    });
+  });
+
+  /* ── Botón idioma (Lógica fiel a base.html + recarga de página) ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    var langBtn = $('language-toggle-btn');
+    if (!langBtn) return;
+
+    updateButtonLabel(window.i18n?.current || savedLang);
+
+    langBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      var currentLang = window.i18n?.current || localStorage.getItem('i18n_lang') || 'es';
+      var nextLang = currentLang === 'es' ? 'en' : 'es';
+
+      localStorage.setItem('i18n_lang', nextLang);
+      document.getElementById('html-root')?.setAttribute('lang', nextLang);
+
+      if (window.i18n && typeof window.i18n.setLang === 'function') {
+        window.i18n.setLang(nextLang);
+      } else if (window.i18n) {
+        window.i18n.current = nextLang;
+        if (typeof window.i18n.apply === 'function') window.i18n.apply();
+      }
+
+      updateButtonLabel(nextLang);
+      window.location.reload();
+    });
+
+    function updateButtonLabel(currentLang) {
+      var span = langBtn.querySelector('span');
+      if (span) span.textContent = currentLang === 'es' ? 'EN' : 'ES';
+    }
+  });
+
+})();
+</script>
+
+<!--
+=============================================================
+  BACKEND: AUTENTICACIÓN POR USERNAME O EMAIL
+=============================================================
+
+Para que el login acepte tanto usuario como correo necesitas
+un authentication backend personalizado en Django.
+
+1) Crea el archivo: yourapp/backends.py
+
+    from django.contrib.auth.backends import ModelBackend
+    from django.contrib.auth import get_user_model
+
+    User = get_user_model()
+
+    class EmailOrUsernameBackend(ModelBackend):
+        def authenticate(self, request, username=None, password=None, **kwargs):
+            try:
+                # Busca por email si contiene @, si no por username
+                if '@' in (username or ''):
+                    user = User.objects.get(email__iexact=username)
+                else:
+                    user = User.objects.get(username__iexact=username)
+            except User.DoesNotExist:
+                return None
+            if user.check_password(password) and self.user_can_authenticate(user):
+                return user
+            return None
+
+2) Regístralo en settings.py:
+
+    AUTHENTICATION_BACKENDS = [
+        'yourapp.backends.EmailOrUsernameBackend',
+        'django.contrib.auth.backends.ModelBackend',  # fallback
+    ]
+
+3) Asegúrate de que el campo email es único en tu modelo de usuario:
+
+    # En tu modelo o en settings.py si usas AbstractUser:
+    email = models.EmailField(unique=True)
+
+=============================================================
+-->
+
 </body>
 </html>

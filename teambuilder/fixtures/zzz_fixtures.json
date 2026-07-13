@@ -3,35 +3,64 @@
     "model": "teambuilder.attribute",
     "pk": 1,
     "fields": {
-      "name": "Fire"
+      "name": "Fire",
+      "icon": "fire.png"
     }
   },
   {
     "model": "teambuilder.attribute",
     "pk": 2,
     "fields": {
-      "name": "Electric"
+      "name": "Electric",
+      "icon": "electric.png"
     }
   },
   {
     "model": "teambuilder.attribute",
     "pk": 3,
     "fields": {
-      "name": "Ice"
+      "name": "Ice",
+      "icon": "ice.png"
     }
   },
   {
     "model": "teambuilder.attribute",
     "pk": 4,
     "fields": {
-      "name": "Physical"
+      "name": "Physical",
+      "icon": "physical.png"
     }
   },
   {
     "model": "teambuilder.attribute",
     "pk": 5,
     "fields": {
-      "name": "Ether"
+      "name": "Ether",
+      "icon": "ether.png"
+    }
+  },
+  {
+    "model": "teambuilder.attribute",
+    "pk": 6,
+    "fields": {
+      "name": "Auric Ink",
+      "icon": "Icon_Auric_Ink.webp"
+    }
+  },
+  {
+    "model": "teambuilder.attribute",
+    "pk": 7,
+    "fields": {
+      "name": "Honed Edge",
+      "icon": ""
+    }
+  },
+  {
+    "model": "teambuilder.attribute",
+    "pk": 8,
+    "fields": {
+      "name": "Frost",
+      "icon": "Icon_Frost.webp"
     }
   },
   {
@@ -70,11 +99,18 @@
     }
   },
   {
+    "model": "teambuilder.specialty",
+    "pk": 6,
+    "fields": {
+      "name": "Rupture"
+    }
+  },
+  {
     "model": "teambuilder.faction",
     "pk": 1,
     "fields": {
       "name": "Cunning Hares",
-      "description": "A group of jack-of-all-trades doing odd jobs."
+      "description": "Primera facción del juego. Nicole, Anby, Billy y Nekomata. Base Ether/Physical."
     }
   },
   {
@@ -82,87 +118,111 @@
     "pk": 2,
     "fields": {
       "name": "Belobog Heavy Industries",
-      "description": "An industrial group focusing on heavy machinery and construction."
+      "description": "Facción industrial. Koleda, Grace, Anton, Ben. Foco en Fire y Electric."
     }
   },
   {
     "model": "teambuilder.faction",
     "pk": 3,
     "fields": {
-      "name": "Victoria Housekeeping",
-      "description": "An agency offering top-class housekeeping services."
+      "name": "Victoria Housekeeping Co.",
+      "description": "Empresa de limpieza de élite. Ellen, Lycaon, Rina, Corin. Sinergias Ice muy potentes."
     }
   },
   {
-    "model": "teambuilder.agent",
-    "pk": 1,
-    "fields": {
-      "name": "Anby Demara",
-      "rank": "A",
-      "faction": 1,
-      "attribute": 2,
-      "specialty": 2,
-      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=AD"
-    }
-  },
-  {
-    "model": "teambuilder.agent",
-    "pk": 2,
-    "fields": {
-      "name": "Nicole Demara",
-      "rank": "A",
-      "faction": 1,
-      "attribute": 5,
-      "specialty": 4,
-      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=ND"
-    }
-  },
-  {
-    "model": "teambuilder.agent",
-    "pk": 3,
-    "fields": {
-      "name": "Billy Kid",
-      "rank": "A",
-      "faction": 1,
-      "attribute": 4,
-      "specialty": 1,
-      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=BK"
-    }
-  },
-  {
-    "model": "teambuilder.agent",
+    "model": "teambuilder.faction",
     "pk": 4,
     "fields": {
-      "name": "Ellen Joe",
-      "rank": "S",
-      "faction": 3,
-      "attribute": 3,
-      "specialty": 1,
-      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=EJ"
+      "name": "Sons of Calydon",
+      "description": "Banda rebelde externa. Caesar, Burnice, Lighter, Lucy, Piper, Pulchra. Fire/Physical."
     }
   },
   {
-    "model": "teambuilder.agent",
+    "model": "teambuilder.faction",
     "pk": 5,
     "fields": {
-      "name": "Von Lycaon",
-      "rank": "S",
-      "faction": 3,
-      "attribute": 3,
-      "specialty": 2,
-      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=VL"
+      "name": "Criminal Investigation Special Response Team",
+      "description": "Equipo policial de élite. Zhu Yuan, Qingyi, Seth, Jane Doe. Ether/Electric/Physical."
     }
   },
   {
-    "model": "teambuilder.agent",
+    "model": "teambuilder.faction",
     "pk": 6,
     "fields": {
-      "name": "Koleda Belobog",
-      "rank": "S",
-      "faction": 2,
-      "attribute": 1,
-      "specialty": 2,
-      "image_url": "https://placehold.co/300x300/1e293b/e2e8f0?text=KB"
+      "name": "Hollow Special Operations Section 6",
+      "description": "Unidad de operaciones especiales. Miyabi, Yanagi, Soukaku, Harumasa. Ice/Electric."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 7,
+    "fields": {
+      "name": "Obol Squad",
+      "description": "Escuadrón de la Fuerza de Defensa de New Eridu. Trigger, Soldier 11, Orphie & Magus, Seed, Lucia."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 8,
+    "fields": {
+      "name": "Stars of Lyra",
+      "description": "Dúo artístico musical. Astra Yao y Evelyn. Support y Attack top-tier."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 9,
+    "fields": {
+      "name": "Yunkui Summit",
+      "description": "Facción oriental Season 2. Yixuan, Ju Fufu, Pan Yinhu. Introduce Rupture y Auric Ink."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 10,
+    "fields": {
+      "name": "Mockingbird",
+      "description": "Dúo de ilusionistas y ladrones. Hugo Vlad y Vivian Banshee. Ice/Ether Disorder."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 11,
+    "fields": {
+      "name": "Spook Shack",
+      "description": "Especialistas en misterios sobrenaturales. Alice, Yuzuha, Manato, Lucia, Yidhari. Physical/Ice."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 12,
+    "fields": {
+      "name": "Defense Force - Silver Squad",
+      "description": "Unidad especial de defensa. Solo Soldier 0 Anby como agente jugable."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 13,
+    "fields": {
+      "name": "Krampus Compliance Authority",
+      "description": "Organización de control Season 2. Zhao, Dialyn, Banyue, Promeia. Ice/Physical/Fire."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 14,
+    "fields": {
+      "name": "Angels of Delusion",
+      "description": "Facción Season 2. Nangong Yu, Aria, Sunna. Foco Ether Anomaly y Disorder."
+    }
+  },
+  {
+    "model": "teambuilder.faction",
+    "pk": 15,
+    "fields": {
+      "name": "Metropolitan Order Division",
+      "description": "División de la Seguridad Pública de Nueva Eridu. Especialistas en casos confidenciales. Cissia como investigadora encubierta."
     }
   }
 ]

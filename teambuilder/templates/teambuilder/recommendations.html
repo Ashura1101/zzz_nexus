@@ -1,56 +1,206 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Recomendaciones de Equipo - ZZZ Nexus</title>
-</head>
-<body>
-    <h1>Recomendaciones de Equipo Automatizadas</h1>
+{% extends 'teambuilder/base.html' %}
+{% load static %}
 
-    {% if messages %}
-    <ul>
-        {% for message in messages %}
-        <li>{{ message }}</li>
+{% block title %}Recomendaciones - ZZZ Nexus{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'teambuilder/css/recommendations.css' %}">
+{% endblock %}
+
+{% block canal_code %}NX-05 // RECOMENDADOR_AUTOMÁTICO{% endblock %}
+
+{% block header_title %}<span data-i18n="Recomendaciones de Equipo">Recomendaciones de Equipo</span>{% endblock %}
+{% block header_subtitle %}<span data-i18n="Bienvenido,">Bienvenido,</span> <strong>{{ user.username }}</strong>. <span data-i18n="Basado en tu colección, estas son las mejores combinaciones (máximo 5).">Basado en tu colección, estas son las mejores combinaciones (máximo 5).</span>{% endblock %}
+
+{% block nav_actions %}
+  <a href="{% url 'user_collection' %}" data-i18n="Editar mi colección">Editar mi colección</a>
+  <a href="{% url 'agent_catalog' %}" data-i18n="Catálogo">Catálogo</a>
+{% endblock %}
+
+{% block content %}
+  {# ── FILTRO DE EQUIPOS ──────────────────────────────────────────────── #}
+  <form method="GET" action="{% url 'automated_recommendation' %}" class="filter-bar">
+    <select name="attribute">
+      <option value="" data-i18n="Atributo: Cualquiera">Atributo: Cualquiera</option>
+      {% for attr in all_attributes %}
+        <option value="{{ attr.name }}" {% if active_attribute == attr.name %}selected{% endif %} data-i18n="{{ attr.name }}">
+          {{ attr.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <select name="specialty">
+      <option value="" data-i18n="Especialidad: Cualquiera">Especialidad: Cualquiera</option>
+      {% for spec in all_specialties %}
+        <option value="{{ spec.name }}" {% if active_specialty == spec.name %}selected{% endif %} data-i18n="{{ spec.name }}">
+          {{ spec.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <select name="rank">
+      <option value="" {% if not active_rank %}selected{% endif %} data-i18n="Rango: Cualquiera">Rango: Cualquiera</option>
+      <option value="S" {% if active_rank == "S" %}selected{% endif %} data-i18n="Solo S-Rank">Solo S-Rank</option>
+      <option value="A" {% if active_rank == "A" %}selected{% endif %} data-i18n="Solo A-Rank">Solo A-Rank</option>
+    </select>
+
+    <button type="submit" data-i18n="Filtrar">Filtrar</button>
+
+    {% if active_attribute or active_specialty or active_rank %}
+      <a href="{% url 'automated_recommendation' %}">✕ <span data-i18n="Limpiar filtros">Limpiar filtros</span></a>
+    {% endif %}
+  </form>
+
+  {% if active_attribute or active_specialty or active_rank %}
+  <p class="active-filters">
+    <span data-i18n="Filtrando por:">Filtrando por:</span>
+    {% if active_attribute %}<span data-i18n="{{ active_attribute }}">{{ active_attribute }}</span>{% endif %}
+    {% if active_specialty %}<span data-i18n="{{ active_specialty }}">{{ active_specialty }}</span>{% endif %}
+    {% if active_rank %}<span>Rank {{ active_rank }}</span>{% endif %}
+  </p>
+  {% endif %}
+
+  {# ────────────────────────────────────────────────────────────────────── #}
+  
+  {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+    <li>{{ message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if teams %}
+  <ol class="teams">
+    {% for team in teams %}
+    <li class="team {% if forloop.first %}top{% endif %}">
+      <div class="team-head">
+        <div class="team-rank">
+          <span class="num">#{{ forloop.counter }}</span>
+          <div>
+            <div class="label" data-i18n="Equipo recomendado">Equipo recomendado</div>
+            <div class="badge-row">
+              {% if team.role_balance.has_stun %}
+                <span class="role-badge active"><i class="bi bi-check-circle"></i> <span data-i18n="Aturdidor">Aturdidor</span></span>
+              {% else %}
+                <span class="role-badge inactive"><i class="bi bi-x-circle"></i> <span data-i18n="Sin Aturdidor">Sin Aturdidor</span></span>
+              {% endif %}
+              
+              {% if team.role_balance.has_dps %}
+                <span class="role-badge active"><i class="bi bi-check-circle"></i> <span data-i18n="Atacante">Atacante</span></span>
+              {% else %}
+                <span class="role-badge inactive"><i class="bi bi-x-circle"></i> <span data-i18n="Sin Atacante">Sin Atacante</span></span>
+              {% endif %}
+              
+              {% if team.anomaly_synergy.active %}
+                <span class="role-badge special">
+                  {% if team.anomaly_synergy.type == "disorder_setup" %}
+                    <i class="bi bi-lightning"></i> <span data-i18n="Disorder">Disorder</span>
+                  {% else %}
+                    <i class="bi bi-magic"></i> <span data-i18n="Anómalo">Anómalo</span> x{{ team.anomaly_synergy.count }}
+                  {% endif %}
+                </span>
+              {% endif %}
+              
+              {% if team.mono_attribute %}
+                <span class="role-badge special"><i class="bi bi-star"></i> <span data-i18n="Mono">Mono</span></span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <form action="{% url 'save_team' %}" method="POST" style="display: flex; gap: 8px; align-items: center;">
+          {% csrf_token %}
+          
+          {% for agent, ability in team.agent_ability_pairs %}
+            <input type="hidden" name="agent_ids" value="{{ agent.id }}">
+          {% endfor %}
+          
+          <input type="text" name="team_name" placeholder="Nombre opcional..." data-i18n-placeholder="Nombre opcional..."
+                style="background: #0e0e11; border: 1px solid var(--line); color: var(--text); font-family: 'Space Mono', monospace; font-size: 11px; padding: 6px 10px; max-width: 140px;">
+          
+          <button type="submit" 
+                style="background: transparent; border: 1px solid var(--cyan); color: var(--cyan); font-family: 'Space Mono', monospace; font-size: 11px; padding: 6px 12px; cursor: pointer; text-transform: uppercase; transition: all 0.2s;"
+                onmouseover="this.style.background='var(--cyan)'; this.style.color='#000'"
+                onmouseout="this.style.background='transparent'; this.style.color='var(--cyan)'">
+            <i class="bi bi-save"></i> <span data-i18n="Guardar">Guardar</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="members">
+        {% for agent, ability in team.agent_ability_pairs %}
+        <div class="member">
+
+          {% if agent.image %}
+          <div class="portrait">
+            <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
+            {% if agent.attribute.icon %}
+            <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" 
+                alt="{{ agent.attribute.name }}" 
+                style="position: absolute; bottom: 4px; left: 4px; width: 34px !important; height: 34px !important; object-fit: contain; z-index: 2; image-rendering: auto; filter: drop-shadow(1px 1px 0px #0a0a0c) drop-shadow(-1px -1px 0px #0a0a0c) drop-shadow(1px -1px 0px #0a0a0c)">
+            {% endif %}
+          </div>
+          {% elif agent.image_url %}
+          <div class="portrait">
+            <img src="{{ agent.image_url }}" alt="{{ agent.name }}" loading="lazy">
+            {% if agent.attribute.icon %}
+            <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+            {% endif %}
+          </div>
+          {% else %}
+          <div class="portrait placeholder" data-i18n="SIN IMAGEN">SIN<br>IMAGEN
+            {% if agent.attribute.icon %}
+            <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <div class="info">
+            <p class="name">{{ agent.name }} ({{ agent.rank }})</p>
+            <p class="meta">
+              <span data-i18n="{{ agent.faction.name }}">{{ agent.faction.name }}</span><br>
+              <span data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</span> · 
+              <span data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</span>
+            </p>
+
+            {% if ability.active %}
+            <span class="synergy active">
+              <i class="bi bi-check-circle"></i> <span data-i18n="Pasiva activa">Pasiva activa</span>
+              <small>
+                {% if ability.met_condition == "same_faction" %}(<span data-i18n="misma facción">misma facción</span>)
+                {% elif ability.met_condition == "same_attribute" %}(<span data-i18n="mismo atributo">mismo atributo</span>)
+                {% elif ability.met_condition|slice:":9" == "specialty" %}(<span data-i18n="aliado">aliado</span> {{ ability.met_condition|slice:"10:" }})
+                {% endif %}
+              </small>
+              {% if agent.ability_description %}<small style="display:block;"><i class="bi bi-lightning"></i> <span data-i18n="{{ agent.ability_description }}">{{ agent.ability_description }}</span></small>{% endif %}
+            </span>
+            {% else %}
+            <span class="synergy inactive"><i class="bi bi-x-circle"></i> <span data-i18n="Pasiva inactiva">Pasiva inactiva</span></span>
+            {% endif %}
+          </div>
+        </div>
         {% endfor %}
-    </ul>
-    {% endif %}
+      </div>
 
-    <p>Bienvenido, {{ user.username }}. Basado en tu colección, estas son las mejores combinaciones de equipos (máximo 5):</p>
+      <div class="breakdown-line">
+        <span><span data-i18n="Pasivas">Pasivas</span> +{{ team.score_breakdown.additional_abilities }}</span>
+        <span><span data-i18n="Stun">Stun</span> +{{ team.score_breakdown.role_stun }}</span>
+        <span><span data-i18n="DPS">DPS</span> +{{ team.score_breakdown.role_dps }}</span>
+        {% if team.score_breakdown.anomaly > 0 %}<span><span data-i18n="Anomaly">Anomaly</span> +{{ team.score_breakdown.anomaly }}</span>{% endif %}
+        {% if team.score_breakdown.mono_attribute > 0 %}<span><span data-i18n="Mono">Mono</span> +{{ team.score_breakdown.mono_attribute }}</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
 
-    {% if teams %}
-        <ol>
-            {% for team in teams %}
-            <li>
-                <h3>Equipo #{{ forloop.counter }} - Puntaje: {{ team.total_score }} pts</h3>
-                <p><strong>Balance de Rol (Attack + Stun):</strong> 
-                    {% if team.role_balance_active %}✅ Activo (+15 pts){% else %}❌ Inactivo (+0 pts){% endif %}
-                </p>
-                <h4>Miembros:</h4>
-                <ul>
-                    {% for agent in team.agents %}
-                    <li>
-                        <strong>{{ agent.name }}</strong> ({{ agent.rank }}) - 
-                        {{ agent.faction.name }} | {{ agent.attribute.name }} | {{ agent.specialty.name }}
-                        <br>
-                        <em>Sinergia de Habilidad Pasiva:</em> 
-                        {% if forloop.counter0 == 0 %}
-                            {% if team.synergies_active.0 %}✅ Activa (+10 pts){% else %}❌ Inactiva (+0 pts){% endif %}
-                        {% elif forloop.counter0 == 1 %}
-                            {% if team.synergies_active.1 %}✅ Activa (+10 pts){% else %}❌ Inactiva (+0 pts){% endif %}
-                        {% elif forloop.counter0 == 2 %}
-                            {% if team.synergies_active.2 %}✅ Activa (+10 pts){% else %}❌ Inactiva (+0 pts){% endif %}
-                        {% endif %}
-                    </li>
-                    {% endfor %}
-                </ul>
-                <hr>
-            </li>
-            {% endfor %}
-        </ol>
+  </ol>
+  {% else %}
+    {% if active_attribute or active_specialty or active_rank %}
+      <p class="empty">
+        <span data-i18n="Ninguna combinación de tu colección cumple los filtros seleccionados. Prueba con otros criterios o">Ninguna combinación de tu colección cumple los filtros seleccionados. Prueba con otros criterios o</span> 
+        <a href="{% url 'automated_recommendation' %}" data-i18n="limpia los filtros">limpia los filtros</a>.
+      </p>
     {% else %}
-        <p>No tienes suficientes agentes (necesitas al menos 3) en tu colección para generar recomendaciones.</p>
+      <p class="empty" data-i18n="No tienes suficientes agentes (necesitas al menos 3) en tu colección para generar recomendaciones.">No tienes suficientes agentes (necesitas al menos 3) en tu colección para generar recomendaciones.</p>
     {% endif %}
-
-    <p><a href="{% url 'user_collection' %}">Editar mi colección</a></p>
-    <p><a href="{% url 'agent_catalog' %}">Volver al catálogo</a></p>
-</body>
-</html>
+  {% endif %}
+{% endblock %}

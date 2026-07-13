@@ -1,284 +1,122 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo - ZZZ Nexus</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0a0a0c;
-    --panel: #131316;
-    --line: #2a2a2f;
-    --yellow: #f5d90a;
-    --magenta: #ff3864;
-    --cyan: #3ad6d9;
-    --text: #f0eee6;
-    --muted: #8a8a93;
-  }
+{% extends 'teambuilder/base.html' %}
+{% load static %}
 
-  * { box-sizing: border-box; }
+{# El bloque title queda con texto plano limpio #}
+{% block title %}{% if user.is_authenticated %}Catálogo{% else %}Simulador{% endif %} - ZZZ Nexus{% endblock %}
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    background-image:
-      radial-gradient(circle, rgba(245,217,10,0.08) 1px, transparent 1px);
-    background-size: 14px 14px;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    padding: 32px 24px 60px;
-  }
+{% block header_title %}<span data-i18n="Catálogo de Agentes">Catálogo de Agentes</span>{% endblock %}
 
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-  }
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'teambuilder/css/catalog.css' %}">
+{% endblock %}
 
-  .channel {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    padding: 0 2px;
-  }
+{% block canal_code %}NX-01 // CATÁLOGO_GLOBAL{% endblock %}
 
-  .channel .live {
-    color: var(--magenta);
-  }
+{% block header_subtitle %}{{ agents|length }} <span data-i18n="agentes registrados en Nueva Eridu">agentes registrados en Nueva Eridu</span>{% endblock %}
 
-  .channel .live::before {
-    content: "●";
-    margin-right: 6px;
-    animation: blink 1.4s infinite;
-  }
+{% block nav_actions %}
+  <a href="{% url 'guest_simulator' %}" data-i18n="Simulador">Simulador</a>
+  {% if user.is_authenticated %}
+    <a href="{% url 'user_collection' %}" data-i18n="Mi colección">Mi colección</a>
+  {% endif %}
+{% endblock %}
 
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-  }
+{% block content %}
+  {% if agents %}
+    
+    {% if user.is_authenticated %}
+    <div class="management-actions">
+      <div class="search-container">
+        <!-- Corrección del placeholder usando data-i18n-placeholder si tu script lo soporta -->
+        <input type="text" id="agent-search" class="search-input" placeholder="Buscar agente, facción, atributo..." data-i18n-placeholder="Buscar agente, facción, atributo..." onkeyup="filterAgents()">
+        <span class="search-icon"><i class="bi bi-search"></i></span>
+      </div>
 
-  header {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    padding: 28px 32px;
-    margin-bottom: 28px;
-    box-shadow: 6px 6px 0 var(--yellow);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  h1 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 30px;
-    line-height: 1.05;
-    text-transform: uppercase;
-    margin: 0;
-    letter-spacing: 0.01em;
-  }
-
-  h1 span {
-    color: var(--yellow);
-  }
-
-  .subtitle {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    margin: 6px 0 0;
-    letter-spacing: 0.04em;
-  }
-
-  nav.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  nav.actions a {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text);
-    text-decoration: none;
-    border: 1px solid var(--line);
-    padding: 9px 14px;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-
-  nav.actions a:hover,
-  nav.actions a:focus-visible {
-    border-color: var(--yellow);
-    color: var(--yellow);
-  }
-
-  nav.actions a:focus-visible {
-    outline: 2px solid var(--magenta);
-    outline-offset: 2px;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
-  }
-
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    padding: 18px;
-    position: relative;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-  }
-
-  .card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 var(--yellow);
-  }
-
-  .card .rank {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 13px;
-    z-index: 2; /* Asegura que quede por encima de la imagen */
-  }
-
-  .card .rank.s { color: var(--yellow); }
-  .card .rank.a { color: var(--cyan); }
-
-  /* --- SECCIÓN REINTEGRADA PARA LAS IMÁGENES --- */
-  .card .portrait {
-    width: calc(100% + 36px);
-    aspect-ratio: 1 / 1;
-    background: #0e0e11;
-    border-bottom: 1px solid var(--line);
-    margin: -18px -18px 14px;
-    overflow: hidden;
-  }
-
-  .card .portrait img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .card .portrait.placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-  }
-  /* --------------------------------------------- */
-
-  .card .name {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 17px;
-    text-transform: uppercase;
-    margin: 0 36px 14px 0;
-    line-height: 1.15;
-  }
-
-  .card dl {
-    margin: 0;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 6px 10px;
-    font-size: 13px;
-  }
-
-  .card dt {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    align-self: center;
-  }
-
-  .card dd {
-    margin: 0;
-    color: var(--text);
-  }
-
-  .empty {
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-    border: 1px dashed var(--line);
-    padding: 32px;
-    text-align: center;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .channel .live::before { animation: none; }
-    .card:hover { transform: none; }
-  }
-</style>
-</style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="channel">
-      <span>NX-00 // CATÁLOGO_GLOBAL</span>
-      <span class="live">EN LÍNEA</span>
+      <div class="action-buttons-group">
+        <button type="button" id="select-all-btn" class="btn-select-all" onclick="toggleSelectAll()">
+          <i class="bi bi-check2-all"></i> <span data-i18n="Seleccionar Todo">Seleccionar Todo</span>
+        </button>
+        <button type="button" id="toggle-edit-btn" class="btn-mode-toggle" onclick="toggleEditMode()">
+          <i class="bi bi-gear"></i> <span data-i18n="Gestionar mi Inventario">Gestionar mi Inventario</span>
+        </button>
+      </div>
     </div>
 
-    <header>
-      <div>
-        <h1>Catálogo de <span>Agentes</span></h1>
-        <p class="subtitle">{{ agents|length }} agentes registrados en New Eridu</p>
-      </div>
-      <nav class="actions">
-        <a href="{% url 'guest_simulator' %}">Simulador</a>
-        <a href="{% url 'user_collection' %}">Mi colección</a>
-        <a href="{% url 'login' %}">Iniciar sesión</a>
-      </nav>
-    </header>
-
-    {% if agents %}
-    <div class="grid">
-      {% for agent in agents %}
-      <div class="card">
-        <span class="rank {% if agent.rank == 'S' %}s{% else %}a{% endif %}">{{ agent.rank }}</span>
-        
-        {% if agent.image %}
-        <div class="portrait">
-          <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
-        </div>
-        {% else %}
-        <div class="portrait placeholder">SIN IMAGEN</div>
-        {% endif %}
-        
-        <p class="name">{{ agent.name }}</p>
-        <dl>
-          <dt>Facción</dt>
-          <dd>{{ agent.faction.name }}</dd>
-          <dt>Atributo</dt>
-          <dd>{{ agent.attribute.name }}</dd>
-          <dt>Rol</dt>
-          <dd>{{ agent.specialty.name }}</dd>
-        </dl>
-      </div>
-      {% endfor %}
-    </div>
-    {% else %}
-    <p class="empty">No hay agentes cargados todavía. Ejecuta las fixtures para poblar el catálogo.</p>
+    <form method="POST" action="{% url 'agent_catalog' %}" class="catalog-form" id="catalog-main-container">
+      {% csrf_token %}
     {% endif %}
-  </div>
-</body>
-</html>
+
+      <div class="grid" id="agents-grid">
+        {% for agent in agents %}
+          <div class="card {% if user.is_authenticated %}interactive-card{% if agent.id not in user_chars %} not-owned{% endif %}{% endif %}"
+               data-agent-id="{{ agent.id }}"
+               data-search-values="{{ agent.name|lower }} {{ agent.faction.name|lower }} {{ agent.attribute.name|lower }} {{ agent.specialty.name|lower }}">
+            
+            {% if user.is_authenticated %}
+              <input type="checkbox" 
+                     name="owned_agents" 
+                     value="{{ agent.id }}" 
+                     id="check-{{ agent.id }}" 
+                     class="agent-checkbox"
+                     {% if agent.id in user_chars %}checked{% endif %}
+                     onclick="event.stopPropagation(); handleCheckboxChange(this);">
+            {% endif %}
+
+            <span class="rank {% if agent.rank == 'S' %}s{% else %}a{% endif %}">{{ agent.rank }}</span>
+            
+            {% if agent.image %}
+              <div class="portrait">
+                <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
+                {% if agent.attribute.icon %}
+                <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+                {% endif %}
+              </div>
+            {% else %}
+              <div class="portrait placeholder" data-i18n="SIN IMAGEN">SIN IMAGEN
+                {% if agent.attribute.icon %}
+                <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+                {% endif %}
+              </div>
+            {% endif %}
+            
+            <p class="name">{{ agent.name }}</p>
+            <dl>
+              <dt data-i18n="Facción">Facción</dt>
+              <!-- Usamos el valor crudo como clave de traducción -->
+              <dd data-i18n="{{ agent.faction.name }}">{{ agent.faction.name }}</dd>
+              
+              <dt data-i18n="Atributo">Atributo</dt>
+              <dd data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</dd>
+              
+              <dt data-i18n="Rol">Rol</dt>
+              <dd data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</dd>
+            </dl>
+
+            {% if user.is_authenticated %}
+              <!-- Separamos la lógica en dos estados limpios con claves estáticas -->
+              {% if agent.id in user_chars %}
+                <span class="status-badge" data-i18n="En propiedad">En propiedad</span>
+              {% else %}
+                <span class="status-badge" data-i18n="No obtenido">No obtenido</span>
+              {% endif %}
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+    {% if user.is_authenticated %}
+      <div class="save-bar">
+        <p data-i18n="Selecciona o desmarca los agentes de tu cuenta. Presiona guardar para aplicar los cambios en tu colección.">Selecciona o desmarca los agentes de tu cuenta. Presiona guardar para aplicar los cambios en tu colección.</p>
+        <button type="submit" class="btn-save" data-i18n="Guardar Cambios">Guardar Cambios</button>
+      </div>
+    </form>
+    {% endif %}
+
+  {% else %}
+    <p class="empty" data-i18n="No hay agentes cargados todavía.">No hay agentes cargados todavía.</p>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+  <script src="{% static 'teambuilder/js/catalog.js' %}"></script>
+  {% endif %}
+{% endblock %}

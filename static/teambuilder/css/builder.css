@@ -1,0 +1,290 @@
+/* ═══════════════════════════════════════════════════════════════
+   ZZZ NEXUS — CSS ESPECÍFICO: BUILDER (Simulador)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Modal de Detalle ─── */
+.modal-overlay {
+  display: none;
+  min-height: 0;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal-content {
+  background: #121215;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  max-width: 520px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalIn 0.2s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px; right: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #ccc;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1;
+}
+
+.modal-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+.modal-header {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: #1a1a1f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.modal-header img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-header .placeholder-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  background: #1a1a1f;
+}
+
+.modal-body { padding: 20px 24px 28px; }
+
+.modal-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank-badge {
+  display: inline-block;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 30px;
+  padding: 2px 20px;
+  text-shadow: 2px 2px 0 currentColor;
+  text-transform: uppercase;
+  background: transparent;
+}
+
+.rank-badge.s, .rank-badge.S { 
+  color: var(--yellow);
+  text-shadow: 0 0 8px rgba(245, 217, 10, 0.5);
+}
+
+.rank-badge.a, .rank-badge.A { 
+  color: var(--cyan);
+  text-shadow: 0 0 8px rgba(58, 214, 217, 0.5);
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.modal-stat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.modal-stat .label {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 4px;
+  font-family: 'Space Mono', monospace;
+}
+
+.modal-stat .value {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.modal-ability {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(34, 211, 238, 0.05);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+  border-radius: 8px;
+}
+
+.modal-ability h4 {
+  margin: 0 0 6px 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-ability p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+.modal-ability-req {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(34, 211, 238, 0.12);
+  font-size: 0.8rem;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@keyframes modalIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ─── Ajustes del Simulador ─── */
+.pick input:checked + label .check {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.btn-info-modal {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  color: #a0a0a5;
+  font-size: 12px;
+  font-family: 'Space Mono', monospace;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.btn-info-modal:hover {
+  background: var(--cyan);
+  color: #000;
+  border-color: var(--cyan);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
+}
+
+/* ─── Barra de Búsqueda ─── */
+.simulator-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.search-container {
+  position: relative;
+  flex-grow: 1;
+  max-width: 360px;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px 8px 36px;
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.3);
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.search-input:focus + .search-icon { color: var(--cyan); }
+
+/* ─── Acciones de la Barra Inferior ─── */
+.bar-actions { display: flex; gap: 8px; align-items: center; }
+
+.bar .btn-clear {
+  background: transparent;
+  color: #ff4a4a;
+  border: 1px solid #ff4a4a;
+  padding: 13px 16px;
+  font-size: 12px;
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.bar .btn-clear:not(:disabled):hover {
+  background: rgba(255, 74, 74, 0.1);
+  box-shadow: none;
+  color: #fff;
+  border-color: #fff;
+}
+
+.bar .btn-clear:disabled {
+  color: #555;
+  border-color: #333;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+body { padding-bottom: 100px; }

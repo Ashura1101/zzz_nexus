@@ -1,214 +1,139 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi Colección - ZZZ Nexus</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0a0a0c;
-    --panel: #131316;
-    --line: #2a2a2f;
-    --yellow: #f5d90a;
-    --magenta: #ff3864;
-    --cyan: #3ad6d9;
-    --text: #f0eee6;
-    --muted: #8a8a93;
-  }
+{% extends 'teambuilder/base.html' %}
+{% load static %}
 
-  * { box-sizing: border-box; }
+{# El texto antes del " - " será tu clave en el JSON #}
+{% block title %}Mi Colección - ZZZ Nexus{% endblock %}
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    background-image: radial-gradient(circle, rgba(58,214,217,0.06) 1px, transparent 1px);
-    background-size: 14px 14px;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    padding: 32px 24px 100px;
-  }
+{% block header_title %}<span data-i18n="Mi Colección">Mi Colección</span>{% endblock %}
 
-  .wrap { max-width: 1080px; margin: 0 auto; }
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'teambuilder/css/collection.css' %}">
+{% endblock %}
 
-  .channel {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    padding: 0 2px;
-  }
+{% block canal_code %}NX-04 // VITRINA_PERSONAL{% endblock %}
 
-  header {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    padding: 28px 32px;
-    margin-bottom: 28px;
-    box-shadow: 6px 6px 0 var(--magenta);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-  }
+{% block header_subtitle %}<span data-i18n="Tu cuartel operativo de agentes activos y escuadrones tácticos en Nueva Eridu">Tu cuartel operativo de agentes activos y escuadrones tácticos en Nueva Eridu</span>{% endblock %}
 
-  h1 { font-family: 'Archivo Black', sans-serif; font-size: 30px; line-height: 1.05; text-transform: uppercase; margin: 0; }
-  h1 span { color: var(--magenta); }
-  .subtitle { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted); margin: 6px 0 0; letter-spacing: 0.04em; }
+{% block nav_actions %}
+  <a href="{% url 'agent_catalog' %}" data-i18n="Catálogo">Catálogo</a>
+  <a href="/builder.html" data-i18n="Simulador">Simulador</a>
+{% endblock %}
 
-  a.back {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text);
-    text-decoration: none;
-    border: 1px solid var(--line);
-    padding: 9px 14px;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  a.back:hover { border-color: var(--yellow); color: var(--yellow); }
+{% block content %}
+  {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+    <li>{{ message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
-  
-  .pick { position: relative; }
-  .pick input { position: absolute; opacity: 0; width: 0; height: 0; }
-  
-  .pick label {
-    display: block;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    padding: 16px;
-    cursor: pointer;
-    transition: border-color 0.15s ease, transform 0.12s ease;
-  }
-  .pick label:hover { transform: translate(-2px, -2px); }
-
-  /* Estilo cuando el personaje está marcado como "Obtenido" */
-  .pick input:checked + label {
-    border-color: var(--magenta);
-    box-shadow: 4px 4px 0 var(--magenta);
-  }
-
-  .pick .portrait {
-    width: calc(100% + 32px);
-    margin: -16px -16px 12px;
-    aspect-ratio: 1 / 1;
-    background: #0e0e11;
-    border-bottom: 1px solid var(--line);
-    overflow: hidden;
-  }
-  .pick .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pick .portrait.placeholder { display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
-
-  .pick .check {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 22px;
-    height: 22px;
-    background: rgba(10,10,12,0.85);
-    border: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    color: transparent;
-    z-index: 2;
-  }
-  .pick input:checked + label .check { background: var(--magenta); border-color: var(--magenta); color: #0a0a0c; }
-  .pick input:checked + label .check::before { content: "✓"; }
-
-  .pick .name { font-family: 'Archivo Black', sans-serif; font-size: 14px; text-transform: uppercase; margin: 0 0 8px; line-height: 1.15; }
-  .pick .meta { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); display: flex; gap: 8px; }
-
-  .messages {
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    background: #1b2e24;
-    border: 1px solid #2e5c43;
-    color: #7ee7ab;
-    padding: 12px 20px;
-    margin-bottom: 20px;
-    list-style: none;
-  }
-
-  .bar {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    background: var(--panel); border-top: 1px solid var(--line);
-    padding: 16px 24px; display: flex; align-items: center; justify-content: center;
-    z-index: 10;
-  }
-  .bar button {
-    background: var(--magenta); color: #0a0a0c; border: none;
-    font-family: 'Archivo Black', sans-serif; font-size: 14px;
-    text-transform: uppercase; padding: 13px 32px; cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
-  }
-  .bar button:hover { transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--yellow); }
-</style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="channel">
-      <span>NX-02 // CONTROL_DE_INVENTARIO</span>
-      <span>USUARIO: {{ request.user.username|upper }}</span>
+  {% if my_agents %}
+    <div class="grid">
+      {% for agent in my_agents %}
+      <div class="showcase-card">
+        <span class="rank {% if agent.rank == 'S' %}s{% else %}a{% endif %}">{{ agent.rank }}</span>
+        
+        {% if agent.image %}
+        <div class="portrait">
+          <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
+          {% if agent.attribute.icon %}
+          <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" style="position: absolute; bottom: 8px; left: 8px; width: 40px; height: 40px; object-fit: contain; z-index: 2; image-rendering: auto; filter: drop-shadow(0 0 4px rgba(0,0,0,0.6)); background-color: rgba(10, 10, 12, 0.75); border: 1px solid var(--line); border-radius: 6px; padding: 6px; box-sizing: border-box;" class="attr-icon">
+          {% endif %}
+        </div>
+        {% elif agent.image_url %}
+        <div class="portrait">
+          <img src="{{ agent.image_url }}" alt="{{ agent.name }}" loading="lazy">
+          {% if agent.attribute.icon %}
+          <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+          {% endif %}
+        </div>
+        {% else %}
+        <div class="portrait placeholder" data-i18n="SIN IMAGEN">SIN IMAGEN
+          {% if agent.attribute.icon %}
+          <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+          {% endif %}
+        </div>
+        {% endif %}
+        
+        <p class="name">{{ agent.name }}</p>
+        <div class="meta">
+          <span data-i18n="{{ agent.faction.name }}">{{ agent.faction.name }}</span>
+          <span>&bull;</span>
+          <span data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</span>
+          <span>&bull;</span>
+          <span data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</span>
+        </div>
+      </div>
+      {% endfor %}
     </div>
 
-    <header>
-      <div>
-        <h1>Mi <span>Colección</span></h1>
-        <p class="subtitle">Marca los agentes disponibles en tu cuenta para usar en las recomendaciones</p>
-      </div>
-      <a class="back" href="{% url 'agent_catalog' %}">← Volver al catálogo</a>
-    </header>
-
-    {% if messages %}
-      <ul class="messages">
-        {% for message in messages %}
-          <li>{{ message }}</li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-
-    <form method="post">
-      {% csrf_token %}
-      <div class="grid">
-        {% for agent in agents %}
-        <div class="pick">
-          <input type="checkbox" name="owned_agents" value="{{ agent.id }}" id="agent-{{ agent.id }}"
-                 {% if agent.id in user_chars %}checked{% endif %}>
-          
-          <label for="agent-{{ agent.id }}">
-            <span class="check"></span>
-            
-            {% if agent.image %}
-            <div class="portrait">
-              <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
+    <h3 class="section-title">
+      <i class="bi bi-shield"></i> <span data-i18n="Escuadrones Tácticos Guardados">Escuadrones Tácticos Guardados</span>
+    </h3>
+    
+    {% if saved_teams %}
+      <div class="teams-list">
+        {% for team in saved_teams %}
+        <div class="saved-team-row">
+          <div class="saved-team-head">
+            <span class="saved-team-name">{{ team.name }}</span>
+            <span class="saved-team-date">
+              <span data-i18n="Registrado:">Registrado:</span> {{ team.created_at|date:"d/m/Y H:i" }}
+            </span>
+          </div>
+          <div class="saved-team-members">
+            {% for agent in team.agents.all %}
+            <div class="team-member-mini">
+              <div class="mini-portrait">
+                {% if agent.image %}
+                  <img src="{{ agent.image.url }}" alt="{{ agent.name }}">
+                {% elif agent.image_url %}
+                  <img src="{{ agent.image_url }}" alt="{{ agent.name }}">
+                {% endif %}
+              </div>
+              <div class="mini-info">
+                <p class="m-name">{{ agent.name }} ({{ agent.rank }})</p>
+                <p class="m-meta">
+                  <span data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</span> · 
+                  <span data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</span>
+                </p>
+              </div>
             </div>
-            {% else %}
-            <div class="portrait placeholder">SIN IMAGEN</div>
-            {% endif %}
-            
-            <p class="name">{{ agent.name }}</p>
-            <div class="meta">
-              <span>RANK {{ agent.rank }}</span>
-            </div>
-          </label>
+            {% endfor %}
+          </div>
         </div>
         {% endfor %}
       </div>
-
-      <div class="bar">
-        <button type="submit">Guardar Cambios de la Colección</button>
+    {% else %}
+      <div class="empty-state" style="border-color: var(--cyan); background: rgba(58, 214, 217, 0.02); margin-bottom: 40px;">
+        <p data-i18n="Aún no has guardado ninguna combinación estratégica de escuadrón.">Aún no has guardado ninguna combinación estratégica de escuadrón.</p>
+        <a href="{% url 'automated_recommendation' %}" class="btn-action" style="background: var(--cyan);" data-i18n="Explorar Recomendaciones">Explorar Recomendaciones</a>
       </div>
-    </form>
-  </div>
-</body>
-</html>
+    {% endif %}
+
+    <div class="info-bar">
+      <span class="count">
+        <span data-i18n="Agentes desbloqueados:">Agentes desbloqueados:</span> <strong>{{ total_owned }}</strong>
+      </span>
+      {% if total_owned >= 3 %}
+        <a href="{% url 'automated_recommendation' %}" class="btn-action">
+          <i class="bi bi-lightbulb"></i> <span data-i18n="Generar Sinergias">Generar Sinergias</span>
+        </a>
+      {% else %}
+        <a href="{% url 'agent_catalog' %}" class="btn-action">
+          <i class="bi bi-plus-circle"></i> <span data-i18n="Agregar más agentes">Agregar más agentes</span>
+        </a>
+      {% endif %}
+    </div>
+
+  {% else %}
+    <div class="empty-state">
+      <p data-i18n="Aún no has registrado ningún personaje en tu inventario de New Eridu.">Aún no has registrado ningún personaje en tu inventario de New Eridu.</p>
+      <a href="{% url 'agent_catalog' %}" class="btn-action" data-i18n="Sincronizar mi Colección desde el Catálogo">Sincronizar mi Colección desde el Catálogo</a>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% endblock %}

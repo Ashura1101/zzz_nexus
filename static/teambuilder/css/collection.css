@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════════════════════════════
+   ZZZ NEXUS — CSS ESPECÍFICO: COLECCIÓN
+   ═══════════════════════════════════════════════════════════════ */
+
+:root { --theme-color: var(--magenta); }
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+/* Tarjetas de agentes poseídos */
+.showcase-card {
+  background: var(--panel);
+  border: 1px solid var(--magenta);
+  padding: 16px;
+  position: relative;
+  box-shadow: 2px 2px 8px rgba(255, 0, 127, 0.05);
+}
+
+.showcase-card .portrait {
+  width: calc(100% + 32px);
+  margin: -16px -16px 12px;
+  aspect-ratio: 1 / 1;
+  background: #0e0e11;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+
+.showcase-card .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.showcase-card .portrait.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.showcase-card .rank {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 24px;
+  z-index: 1;
+  background: rgba(10,10,12,0.85);
+  padding: 2px 6px;
+}
+
+.showcase-card .rank.s { color: var(--yellow); }
+.showcase-card .rank.a { color: var(--cyan); }
+
+.showcase-card .name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.showcase-card .meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Título de sección */
+.section-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin: 40px 0 20px;
+  border-left: 4px solid var(--cyan);
+  padding-left: 10px;
+  letter-spacing: 0.05em;
+}
+
+/* Lista de equipos guardados */
+.teams-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.saved-team-row {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.saved-team-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 10px;
+}
+
+.saved-team-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.saved-team-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.saved-team-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.team-member-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0e0e11;
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.team-member-mini .mini-portrait {
+  width: 48px;
+  height: 48px;
+  background: #1a1a1e;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+
+.team-member-mini .mini-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-member-mini .mini-info .m-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 12px;
+  margin: 0 0 2px;
+  text-transform: uppercase;
+}
+
+.team-member-mini .mini-info .m-meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Estado vacío */
+.empty-state {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px dashed var(--magenta);
+  padding: 48px;
+  text-align: center;
+  background: rgba(255, 0, 127, 0.02);
+}
+
+.empty-state p { margin-bottom: 20px; }
+
+/* Botón de acción */
+.btn-action {
+  background: var(--magenta);
+  color: #0a0a0c;
+  border: none;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-action:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 2px 2px 0 var(--yellow);
+  color: #0a0a0c;
+}
+
+/* Barra de información fija inferior */
+.info-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.info-bar .count {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.info-bar .count strong { color: var(--magenta); }
+
+body { padding-bottom: 100px; }

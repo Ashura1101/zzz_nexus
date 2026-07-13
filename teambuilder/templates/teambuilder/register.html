@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="{{ MEDIA_URL }}favicon.png">
 <title>Registro - ZZZ Nexus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+
 <style>
   :root {
     --bg: #0a0a0c;
@@ -13,36 +16,36 @@
     --line: #2a2a2f;
     --yellow: #f5d90a;
     --magenta: #ff3864;
+    --green: #1d9e75;
     --text: #f0eee6;
     --muted: #8a8a93;
   }
 
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    margin: 0;
     min-height: 100vh;
     background: var(--bg);
-    background-image:
-      radial-gradient(circle, rgba(245,217,10,0.08) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(245,217,10,0.07) 1px, transparent 1px);
     background-size: 14px 14px;
     color: var(--text);
     font-family: 'Inter', sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 32px 16px;
   }
 
+  /* ─── FRAME ─────────────────────────── */
   .frame {
     width: 100%;
-    max-width: 420px;
+    max-width: 440px;
     position: relative;
   }
 
   .channel {
     font-family: 'Space Mono', monospace;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.15em;
     color: var(--muted);
     display: flex;
@@ -51,59 +54,50 @@
     padding: 0 2px;
   }
 
-  .channel .live {
-    color: var(--magenta);
-  }
-
-  .channel .live::before {
+  .live { color: var(--magenta); }
+  .live::before {
     content: "●";
     margin-right: 6px;
     animation: blink 1.4s infinite;
   }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-  }
-
+  /* ─── PANEL ─────────────────────────── */
   .panel {
     background: var(--panel);
     border: 1px solid var(--line);
     padding: 36px 32px 32px;
-    position: relative;
     box-shadow: 6px 6px 0 var(--magenta);
+    position: relative;
   }
 
   h1 {
     font-family: 'Archivo Black', sans-serif;
-    font-size: 28px;
-    line-height: 1.05;
+    font-size: 26px;
     text-transform: uppercase;
-    margin: 0 0 4px;
+    color: var(--text);
     letter-spacing: 0.01em;
+    line-height: 1.05;
+    margin-bottom: 4px;
   }
-
-  h1 span {
-    color: var(--yellow);
-  }
+  h1 span { color: var(--yellow); }
 
   .subtitle {
     font-family: 'Space Mono', monospace;
-    font-size: 12px;
+    font-size: 11px;
     color: var(--muted);
-    margin: 0 0 28px;
     letter-spacing: 0.04em;
+    margin-bottom: 26px;
   }
 
+  /* ─── MENSAJES DJANGO ────────────────── */
   ul.messages {
     list-style: none;
-    margin: 0 0 20px;
-    padding: 0;
+    margin-bottom: 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-
   ul.messages li {
     font-size: 13px;
     border-left: 3px solid var(--magenta);
@@ -112,126 +106,268 @@
     color: var(--text);
   }
 
-  form p { margin: 0 0 18px; }
+  /* ─── CAMPO ──────────────────────────── */
+  .field {
+    margin-bottom: 18px;
+    position: relative;
+  }
 
-  form label {
-    display: block;
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-family: 'Space Mono', monospace;
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
+  label .req { color: var(--magenta); }
 
-  form input {
+  .input-wrap { position: relative; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
     width: 100%;
     background: #0e0e11;
     border: 1px solid var(--line);
     color: var(--text);
     font-family: 'Inter', sans-serif;
-    font-size: 15px;
-    padding: 11px 12px;
-    transition: border-color 0.15s ease;
-  }
-
-  form input:focus {
+    font-size: 14px;
+    padding: 11px 40px 11px 12px;
+    transition: border-color 0.15s;
     outline: none;
-    border-color: var(--yellow);
   }
+  input::placeholder { color: #3a3a42; }
+  input:focus { border-color: var(--yellow); }
+  input.valid { border-color: var(--green); }
+  input.invalid { border-color: var(--magenta); }
 
-  form input::placeholder {
-    color: #4a4a52;
+  /* Icono de estado (✓ / ✗) */
+  .ico-state {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
   }
+  .ico-state.show { opacity: 1; }
+  .ico-state.ok  { color: var(--green); }
+  .ico-state.err { color: var(--magenta); }
 
-  form .helptext {
-    display: block;
-    font-size: 11px;
+  /* Botón mostrar/ocultar contraseña */
+  .toggle-pass {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
     color: var(--muted);
-    margin-top: 6px;
-    line-height: 1.4;
+    cursor: pointer;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1;
+    transition: color 0.15s;
   }
+  .toggle-pass:hover { color: var(--yellow); }
 
+  /* Hint / mensaje de validación */
+  .hint {
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    margin-top: 5px;
+    line-height: 1.5;
+    min-height: 16px;
+    transition: color 0.2s;
+  }
+  .hint.neutral { color: var(--muted); }
+  .hint.ok      { color: var(--green); }
+  .hint.err     { color: var(--magenta); }
+
+  /* Errores de Django */
   .errorlist {
     list-style: none;
-    margin: 6px 0 0;
-    padding: 0;
+    margin-top: 5px;
     color: var(--magenta);
-    font-size: 12px;
+    font-size: 11px;
     font-family: 'Space Mono', monospace;
   }
 
-  button[type="submit"] {
+  /* ─── MEDIDOR DE FUERZA ──────────────── */
+  .strength-bars {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .bar {
+    flex: 1;
+    height: 3px;
+    background: var(--line);
+    transition: background 0.3s;
+  }
+  .bar.s1 { background: var(--magenta); }
+  .bar.s2 { background: #ba7517; }
+  .bar.s3 { background: var(--green); }
+  .bar.s4 { background: var(--green); }
+
+  .strength-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+    letter-spacing: 0.08em;
+  }
+
+  /* Checklist de requisitos */
+  .reqs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    margin-top: 8px;
+  }
+  .req {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #4a4a52;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+  }
+  .req.met { color: var(--green); }
+
+  /* ─── BOTÓN SUBMIT ───────────────────── */
+  button[type="submit"],
+  .btn-submit {
     width: 100%;
     background: var(--yellow);
     color: #0a0a0c;
     border: none;
     font-family: 'Archivo Black', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     padding: 14px;
-    margin-top: 6px;
+    margin-top: 8px;
     cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+    position: relative;
+    overflow: hidden;
   }
-
-  button[type="submit"]:hover {
+  button[type="submit"]:not(:disabled):hover,
+  .btn-submit:not(:disabled):hover {
     transform: translate(-2px, -2px);
     box-shadow: 2px 2px 0 var(--magenta);
   }
-
-  button[type="submit"]:active {
-    transform: translate(0, 0);
-    box-shadow: none;
+  button[type="submit"]:disabled,
+  .btn-submit:disabled {
+    background: #3a3a2a;
+    color: #6a6a52;
+    cursor: not-allowed;
   }
 
-  button[type="submit"]:focus-visible {
-    outline: 2px solid var(--magenta);
-    outline-offset: 2px;
+  /* Barra de progreso al enviar */
+  .prog {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--magenta);
+    width: 0;
+    transition: width 0.6s;
   }
+  .btn-submit.loading .prog { display: block; }
 
+  /* ─── LINKS ──────────────────────────── */
   .links {
-    margin-top: 24px;
-    padding-top: 20px;
+    margin-top: 22px;
+    padding-top: 18px;
     border-top: 1px dashed var(--line);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    font-size: 13px;
+    gap: 8px;
+    font-size: 12px;
     color: var(--muted);
   }
-
   .links a {
     color: var(--text);
     text-decoration: none;
     border-bottom: 1px solid var(--yellow);
   }
-
-  .links a:hover {
-    color: var(--yellow);
-  }
-
+  .links a:hover { color: var(--yellow); }
   .links a:focus-visible {
     outline: 2px solid var(--magenta);
     outline-offset: 2px;
   }
 
+  /* ─── PANTALLA DE ÉXITO ──────────────── */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .success-screen.show { display: flex; }
+  .success-icon { font-size: 48px; color: var(--green); }
+  .success-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .success-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── BOTÓN DE IDIOMA (heredado) ─────── */
+  #language-toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #language-toggle-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+
   @media (prefers-reduced-motion: reduce) {
-    .channel .live::before { animation: none; }
+    .live::before { animation: none; }
   }
 </style>
 </head>
 <body>
-  <div class="frame">
-    <div class="channel">
-      <span>NX-02 // ALTA_DE_AGENTE</span>
-      <span class="live">EN LÍNEA</span>
-    </div>
 
-    <div class="panel">
-      <h1>Crear<br><span>Cuenta</span></h1>
-      <p class="subtitle">Regístrate para gestionar tu colección en New Eridu</p>
+<div class="frame">
+  <div class="channel">
+    <span>NX-02 // ALTA_DE_AGENTE</span>
+    <span class="live" data-i18n="EN LÍNEA">EN LÍNEA</span>
+  </div>
+
+  <div class="panel">
+
+    <div id="form-wrap">
+      <h1><span data-i18n="Crear Cuenta">Crear Cuenta</span></h1>
+      <p class="subtitle" data-i18n="Regístrate para gestionar tu colección en New Eridu">Regístrate para gestionar tu colección en New Eridu</p>
 
       {% if messages %}
       <ul class="messages">
@@ -241,17 +377,399 @@
       </ul>
       {% endif %}
 
-      <form method="post">
+      <form method="post" id="register-form" novalidate>
         {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Registrarse</button>
+
+        <div class="field">
+          <label for="{{ form.username.id_for_label }}">
+            <i class="ti ti-user" aria-hidden="true" style="font-size:12px"></i>
+            <span data-i18n="Nombre de usuario">Nombre de usuario</span> <span class="req">*</span>
+          </label>
+          <div class="input-wrap">
+            <input type="text"
+                   name="{{ form.username.html_name }}"
+                   id="{{ form.username.id_for_label }}"
+                   placeholder="ej: Hollow_7"
+                   data-i18n-placeholder="ej: Hollow_7"
+                   maxlength="20"
+                   autocomplete="username"
+                   required>
+            <span class="ico-state" id="ico-user" aria-hidden="true"></span>
+          </div>
+          <div class="hint neutral" id="hint-user" data-i18n="3–20 caracteres · solo letras, números y _">3–20 caracteres · solo letras, números y _</div>
+          {% if form.username.errors %}
+          <ul class="errorlist">
+            {% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.email.id_for_label }}">
+            <i class="ti ti-mail" aria-hidden="true" style="font-size:12px"></i>
+            <span data-i18n="Correo electrónico">Correo electrónico</span> <span class="req">*</span>
+          </label>
+          <div class="input-wrap">
+            <input type="email"
+                   name="{{ form.email.html_name }}"
+                   id="{{ form.email.id_for_label }}"
+                   placeholder="ej: agente@eridu.net"
+                   data-i18n-placeholder="ej: agente@eridu.net"
+                   autocomplete="email"
+                   required>
+            <span class="ico-state" id="ico-email" aria-hidden="true"></span>
+          </div>
+          <div class="hint neutral" id="hint-email" data-i18n="Introduce un correo válido">Introduce un correo válido</div>
+          {% if form.email.errors %}
+          <ul class="errorlist">
+            {% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.password1.id_for_label }}">
+            <i class="ti ti-lock" aria-hidden="true" style="font-size:12px"></i>
+            <span data-i18n="Contraseña">Contraseña</span> <span class="req">*</span>
+          </label>
+          <div class="input-wrap">
+            <input type="password"
+                   name="{{ form.password1.html_name }}"
+                   id="{{ form.password1.id_for_label }}"
+                   placeholder="Mín. 8 caracteres"
+                   data-i18n-placeholder="Mín. 8 caracteres"
+                   autocomplete="new-password"
+                   required>
+            <button class="toggle-pass" type="button" id="tog-pass" aria-label="Mostrar contraseña">
+              <i class="ti ti-eye" id="ico-eye"></i>
+            </button>
+          </div>
+
+          <div class="strength-bars">
+            <div class="bar" id="bar1"></div>
+            <div class="bar" id="bar2"></div>
+            <div class="bar" id="bar3"></div>
+            <div class="bar" id="bar4"></div>
+          </div>
+          <div class="strength-label" id="strength-label" data-i18n="— fuerza">— fuerza</div>
+
+          <div class="reqs">
+            <div class="req" id="req-len"><span>○</span> <span data-i18n="8+ caracteres">8+ caracteres</span></div>
+            <div class="req" id="req-upper"><span>○</span> <span data-i18n="Mayúscula">Mayúscula</span></div>
+            <div class="req" id="req-num"><span>○</span> <span data-i18n="Número">Número</span></div>
+            <div class="req" id="req-sym"><span>○</span> <span data-i18n="Símbolo">Símbolo</span></div>
+          </div>
+
+          {% if form.password1.errors %}
+          <ul class="errorlist">
+            {% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.password2.id_for_label }}">
+            <i class="ti ti-lock-check" aria-hidden="true" style="font-size:12px"></i>
+            <span data-i18n="Confirmar contraseña">Confirmar contraseña</span> <span class="req">*</span>
+          </label>
+          <div class="input-wrap">
+            <input type="password"
+                   name="{{ form.password2.html_name }}"
+                   id="{{ form.password2.id_for_label }}"
+                   placeholder="Repite tu contraseña"
+                   data-i18n-placeholder="Repite tu contraseña"
+                   autocomplete="new-password"
+                   required>
+            <button class="toggle-pass" type="button" id="tog-pass2" aria-label="Mostrar contraseña">
+              <i class="ti ti-eye" id="ico-eye2"></i>
+            </button>
+          </div>
+          <div class="hint neutral" id="hint-pass2" data-i18n="Debe coincidir con la contraseña">Debe coincidir con la contraseña</div>
+          {% if form.password2.errors %}
+          <ul class="errorlist">
+            {% for e in form.password2.errors %}<li>{{ e }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn-submit" id="submit-btn" disabled>
+          <span data-i18n="Registrarse">Registrarse</span>
+          <div class="prog" id="prog-bar"></div>
+        </button>
       </form>
 
       <div class="links">
-        <span>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión aquí</a></span>
-        <span><a href="{% url 'agent_catalog' %}">← Volver al catálogo</a></span>
+        <span><span data-i18n="¿Ya tienes cuenta?">¿Ya tienes cuenta?</span> <a href="{% url 'login' %}" data-i18n="Inicia sesión aquí">Inicia sesión aquí</a></span>
+        <span><a href="{% url 'agent_catalog' %}">← <span data-i18n="Volver al catálogo">Volver al catálogo</span></a></span>
       </div>
     </div>
-  </div>
+    <div class="success-screen" id="success-screen" aria-live="polite">
+      <div class="success-icon"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+      <div class="success-title" data-i18n="¡Agente registrado!">¡Agente registrado!</div>
+      <div class="success-sub" id="success-name"></div>
+      <div class="success-sub" data-i18n="Acceso concedido a Nueva Eridu">Acceso concedido a Nueva Eridu</div>
+    </div>
+
+  </div><!-- /panel -->
+</div><!-- /frame -->
+
+
+<!-- ── BOTÓN DE IDIOMA ────────────────────────────── -->
+<button type="button" id="language-toggle-btn">
+  <i class="ti ti-language" aria-hidden="true"></i> <span>EN</span>
+</button>
+
+
+<!-- ── SCRIPTS DE TRADUCCIÓN (heredados) ─────────── -->
+{% load static %}
+<script src="{% static 'teambuilder/js/i18n.js' %}"></script>
+<script src="{% static 'teambuilder/js/i18n-game.js' %}"></script>
+<script src="{% static 'teambuilder/js/i18n-init.js' %}"></script>
+
+
+<!-- ── VALIDACIÓN FRONTEND ───────────────────────── -->
+<script>
+(function () {
+  "use strict";
+
+  // 1. SINCRONIZACIÓN INMEDIATA (Previene parpadeos de la UI - Copiado de base.html)
+  var savedLang = localStorage.getItem('i18n_lang') || 'es';
+  
+  if (window.i18n) {
+    window.i18n.current = savedLang;
+    if (typeof window.i18n.setLang === 'function') {
+      window.i18n.setLang(savedLang);
+    }
+  }
+  document.getElementById('html-root')?.setAttribute('lang', savedLang);
+
+  /* ── Helpers ──────────────────────────────────── */
+  const $ = id => document.getElementById(id);
+
+  // Helper para traducción rápida y segura en JS
+  const translate = (key) => (window.i18n && typeof window.i18n.t === 'function' ? window.i18n.t(key) : key);
+
+  function setInput(input, state) {
+    input.className = state ? state : '';
+  }
+
+  function setIco(ico, state) {
+    if (!state) { ico.className = 'ico-state'; ico.innerHTML = ''; return; }
+    ico.className = 'ico-state show ' + state;
+    ico.innerHTML = state === 'ok'
+      ? '<i class="ti ti-check" aria-hidden="true"></i>'
+      : '<i class="ti ti-x"     aria-hidden="true"></i>';
+  }
+
+  function setHint(el, msg, cls) {
+    el.textContent = translate(msg); // Traduce el string dinámico antes de inyectarlo
+    el.className = 'hint ' + cls;
+  }
+
+  /* ── Refs ─────────────────────────────────────── */
+  const fUser   = $('id_username');
+  const fEmail  = $('id_email');
+  const fPass   = $('id_password1');
+  const fPass2  = $('id_password2');
+
+  const icoUser  = $('ico-user');
+  const icoEmail = $('ico-email');
+  const hintUser  = $('hint-user');
+  const hintEmail = $('hint-email');
+  const hintPass2 = $('hint-pass2');
+
+  const bars = [$('bar1'),$('bar2'),$('bar3'),$('bar4')];
+  const strengthLabel = $('strength-label');
+
+  const reqs = {
+    len:   { el: $('req-len'),   test: p => p.length >= 8 },
+    upper: { el: $('req-upper'), test: p => /[A-Z]/.test(p) },
+    num:   { el: $('req-num'),   test: p => /[0-9]/.test(p) },
+    sym:   { el: $('req-sym'),   test: p => /[^a-zA-Z0-9]/.test(p) },
+  };
+
+  const submitBtn = $('submit-btn');
+
+  /* ── Estado ───────────────────────────────────── */
+  const ok = { user: false, email: false, pass: false, pass2: false };
+
+  const check = () => {
+    submitBtn.disabled = !Object.values(ok).every(Boolean);
+  };
+
+  /* ── Usuario ──────────────────────────────────── */
+  const RE_USER = /^[a-zA-Z0-9_]{3,20}$/;
+
+  fUser && fUser.addEventListener('input', () => {
+    const v = fUser.value.trim();
+    if (!v) {
+      setInput(fUser, ''); setIco(icoUser, '');
+      setHint(hintUser, '3–20 caracteres · solo letras, números y _', 'neutral');
+      ok.user = false;
+    } else if (RE_USER.test(v)) {
+      setInput(fUser, 'valid'); setIco(icoUser, 'ok');
+      setHint(hintUser, '✓ Nombre válido', 'ok');
+      ok.user = true;
+    } else {
+      setInput(fUser, 'invalid'); setIco(icoUser, 'err');
+      setHint(hintUser, 'Solo letras, números y _ (3–20 caracteres)', 'err');
+      ok.user = false;
+    }
+    check();
+  });
+
+  /* ── Correo ───────────────────────────────────── */
+  const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  fEmail && fEmail.addEventListener('input', () => {
+    const v = fEmail.value.trim();
+    if (!v) {
+      setInput(fEmail, ''); setIco(icoEmail, '');
+      setHint(hintEmail, 'Introduce un correo válido', 'neutral');
+      ok.email = false;
+    } else if (RE_EMAIL.test(v)) {
+      setInput(fEmail, 'valid'); setIco(icoEmail, 'ok');
+      setHint(hintEmail, '✓ Correo válido', 'ok');
+      ok.email = true;
+    } else {
+      setInput(fEmail, 'invalid'); setIco(icoEmail, 'err');
+      setHint(hintEmail, 'Formato inválido — ej: nombre@dominio.com', 'err');
+      ok.email = false;
+    }
+    check();
+  });
+
+  /* ── Contraseña ───────────────────────────────── */
+  function getStrength(p) {
+    return [p.length >= 8, /[A-Z]/.test(p), /[0-9]/.test(p), /[^a-zA-Z0-9]/.test(p)]
+      .filter(Boolean).length;
+  }
+
+  const STRENGTH_LABELS = ['', 'Débil', 'Regular', 'Fuerte', 'Muy fuerte'];
+  const BAR_CLS = ['', 's1', 's2', 's3', 's4'];
+
+  fPass && fPass.addEventListener('input', () => {
+    const v = fPass.value;
+    const s = getStrength(v);
+
+    /* Checklist */
+    Object.entries(reqs).forEach(([, { el, test }]) => {
+      const met = test(v);
+      el.className = 'req' + (met ? ' met' : '');
+      // El span mantiene los círculos, pero el texto descriptivo del nodo se mantiene traducido vía HTML data-i18n
+    });
+
+    /* Barras */
+    bars.forEach((b, i) => b.className = 'bar ' + (i < s ? BAR_CLS[s] : ''));
+    
+    // Traducir la etiqueta de fuerza concatenada de forma segura
+    if (v) {
+      const localizedLabel = translate(STRENGTH_LABELS[s]);
+      const localizedSuffix = translate('· fuerza');
+      strengthLabel.textContent = `${localizedLabel} ${localizedSuffix}`;
+    } else {
+      strengthLabel.textContent = translate('— fuerza');
+    }
+
+    /* Estado */
+    ok.pass = s >= 3 && v.length >= 8;
+    if (v) setInput(fPass, ok.pass ? 'valid' : 'invalid');
+    else   setInput(fPass, '');
+
+    /* Re-validar confirmación */
+    if (fPass2 && fPass2.value) validatePass2();
+    check();
+  });
+
+  /* ── Confirmar contraseña ─────────────────────── */
+  function validatePass2() {
+    const v = fPass2.value;
+    if (!v) {
+      setInput(fPass2, '');
+      setHint(hintPass2, 'Debe coincidir con la contraseña', 'neutral');
+      ok.pass2 = false;
+      return;
+    }
+    if (v === fPass.value) {
+      setInput(fPass2, 'valid');
+      setHint(hintPass2, '✓ Las contraseñas coinciden', 'ok');
+      ok.pass2 = true;
+    } else {
+      setInput(fPass2, 'invalid');
+      setHint(hintPass2, '✗ Las contraseñas no coinciden', 'err');
+      ok.pass2 = false;
+    }
+  }
+
+  fPass2 && fPass2.addEventListener('input', () => { validatePass2(); check(); });
+
+  /* ── Toggle mostrar/ocultar contraseña ───────── */
+  function makeToggle(btnId, inputId, eyeId) {
+    const togBtn = $(btnId), inp = $(inputId), eye = $(eyeId);
+    if (!togBtn || !inp) return;
+    togBtn.addEventListener('click', () => {
+      const hidden = inp.type === 'password';
+      inp.type = hidden ? 'text' : 'password';
+      if (eye) eye.className = hidden ? 'ti ti-eye-off' : 'ti ti-eye';
+      
+      const localizedAria = hidden ? translate('Ocultar contraseña') : translate('Mostrar contraseña');
+      togBtn.setAttribute('aria-label', localizedAria);
+    });
+  }
+  makeToggle('tog-pass',  'id_password1', 'ico-eye');
+  makeToggle('tog-pass2', 'id_password2', 'ico-eye2');
+
+  /* ── Submit: animación de progreso ───────────── */
+  const form = $('register-form');
+  form && form.addEventListener('submit', (e) => {
+    if (submitBtn.disabled) { e.preventDefault(); return; }
+
+    submitBtn.classList.add('loading');
+    const prog = $('prog-bar');
+    prog.style.width = '0%';
+    requestAnimationFrame(() => {
+      prog.style.width = '60%';
+      setTimeout(() => { prog.style.width = '100%'; }, 400);
+    });
+  });
+
+  /* ── Botón idioma ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    var langBtn = $('language-toggle-btn');
+    if (!langBtn) return;
+
+    updateButtonLabel(window.i18n?.current || savedLang);
+
+    langBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      
+      var currentLang = window.i18n?.current || localStorage.getItem('i18n_lang') || 'es';
+      var nextLang = currentLang === 'es' ? 'en' : 'es';
+      
+      localStorage.setItem('i18n_lang', nextLang);
+      document.getElementById('html-root')?.setAttribute('lang', nextLang);
+
+      if (window.i18n && typeof window.i18n.setLang === 'function') {
+        window.i18n.setLang(nextLang);
+      } else if (window.i18n) {
+        window.i18n.current = nextLang;
+        if (typeof window.i18n.apply === 'function') window.i18n.apply();
+      }
+
+      updateButtonLabel(nextLang);
+      window.location.reload();
+    });
+
+    function updateButtonLabel(currentLang) {
+      var span = langBtn.querySelector('span');
+      if (span) {
+        span.textContent = currentLang === 'es' ? 'EN' : 'ES';
+      }
+    }
+  });
+
+})();
+</script>
+
 </body>
 </html>

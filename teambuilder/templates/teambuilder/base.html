@@ -1,0 +1,171 @@
+{# ═══════════════════════════════════════════════════════════════ #}
+{#  base.html — Plantilla Base de ZZZ Nexus                       #}
+{#  Diseño Global: CSS, Header, Navegación, Canal, Mensajes       #}
+{#  ═══════════════════════════════════════════════════════════════ #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="es" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/png" href="{{ MEDIA_URL }}favicon.png">
+<title>{% block title %}ZZZ Nexus{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  {# ─── CSS Global ─── #}
+  <link rel="stylesheet" href="{% static 'teambuilder/css/main.css' %}">
+  {# ─── CSS Específico de cada página ─── #}
+  {% block extra_styles %}{% endblock %}
+
+  <!-- Sincronizar el atributo lang del HTML antes de renderizar visualmente si ya hay preferencia -->
+  <script>
+    (function() {
+      var currentLang = localStorage.getItem('i18n_lang') || window.i18n?.current || 'es';
+      document.getElementById('html-root').setAttribute('lang', currentLang);
+    })();
+  </script>
+
+  <style>
+    
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    {# ───────────────────────────────────────── #}
+    {#  BARRA DE CANAL SUPERIOR                  #}
+    {# ───────────────────────────────────────── #}
+    {% block channel %}
+    <div class="channel">
+      <span>{% block canal_code %}NX-00 // ZZZ_NEXUS{% endblock %}</span>
+      <span class="live" data-i18n="EN LÍNEA">{% block canal_status %}EN LÍNEA{% endblock %}</span>
+    </div>
+    {% endblock %}
+
+    {# ───────────────────────────────────────── #}
+    {#  HEADER PRINCIPAL                         #}
+    {# ───────────────────────────────────────── #}
+    {% block header %}
+    <header style="position: relative;"> {# Asegura la esquina para el badge #}
+      
+      {# ── 1. SOLO EL BADGE VA EN LA ESQUINA ── #}
+      <div class="auth-corner">
+        {% if user.is_authenticated %}
+          <span class="auth-badge user"><i class="bi bi-person"></i> {{ user.username }}</span>
+        {% else %}
+          <span class="auth-badge guest"><i class="bi bi-person"></i> <span data-i18n="Invitado">Invitado</span></span>
+        {% endif %}
+      </div>
+
+      <div>
+        <h1>{% block header_title %}<span>ZZZ</span> Nexus{% endblock %}</h1>
+        <p class="subtitle">{% block header_subtitle %}<span data-i18n="Sistema de Diagnóstico de Sinergia">Sistema de Diagnóstico de Sinergia</span>{% endblock %}</p>
+      </div>
+
+      {# ── 2. LOS BOTONES FLUYEN UNIFICADOS AQUÍ ── #}
+      <nav class="actions">
+        {% block nav_actions %}{% endblock %}
+        {% if user.is_authenticated %}
+          <a href="{% url 'logout' %}" data-i18n="Cerrar sesión">Cerrar sesión</a>
+        {% else %}
+          <a href="{% url 'login' %}" data-i18n="Iniciar Sesión">Iniciar Sesión</a>
+          <a href="{% url 'register' %}" data-i18n="Registrarse">Registrarse</a>
+        {% endif %}
+      </nav>
+    </header>
+    {% endblock %}
+
+    {# 🌐 BOTÓN CONMUTADOR DE IDIOMA #}
+    <button type="button" id="language-toggle-btn" class="btn-lang-toggle">
+      <i class="bi bi-translate"></i> <span>EN</span>
+    </button>
+
+    {# ───────────────────────────────────────── #}
+    {#  MENSAJES FLASH (automáticos)            #}
+    {# ───────────────────────────────────────── #}
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+      <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {# ───────────────────────────────────────── #}
+    {#  CONTENIDO PRINCIPAL                      #}
+    {# ───────────────────────────────────────── #}
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="{% static 'teambuilder/js/i18n.js' %}"></script>
+  <script src="{% static 'teambuilder/js/i18n-game.js' %}"></script>
+  <script src="{% static 'teambuilder/js/i18n-init.js' %}"></script>
+  <script src="{% static 'teambuilder/js/main.js' %}"></script>
+  <script>
+(function () {
+  "use strict";
+
+  // 1. SINCRONIZACIÓN INMEDIATA (Previene parpadeos de la UI)
+  var savedLang = localStorage.getItem('i18n_lang') || 'es';
+  
+  if (window.i18n) {
+    window.i18n.current = savedLang;
+    if (typeof window.i18n.setLang === 'function') {
+      window.i18n.setLang(savedLang);
+    }
+  }
+  document.getElementById('html-root')?.setAttribute('lang', savedLang);
+
+  // 2. TRADUCCIÓN INMEDIATA DEL TÍTULO DE LA PESTAÑA
+  if (window.i18n && typeof window.i18n.t === 'function') {
+    if (document.title.includes('Mi Colección')) {
+      document.title = window.i18n.t('Mi Colección') + ' - ZZZ Nexus';
+    }
+  }
+
+  /* ── Helpers ──────────────────────────────────── */
+  const $ = id => document.getElementById(id);
+
+  /* ── Botón idioma ── */
+  document.addEventListener('DOMContentLoaded', function () {
+    var langBtn = $('language-toggle-btn');
+    if (!langBtn) return;
+
+    updateButtonLabel(window.i18n?.current || savedLang);
+
+    langBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      
+      var currentLang = window.i18n?.current || localStorage.getItem('i18n_lang') || 'es';
+      var nextLang = currentLang === 'es' ? 'en' : 'es';
+      
+      localStorage.setItem('i18n_lang', nextLang);
+      document.getElementById('html-root')?.setAttribute('lang', nextLang);
+
+      if (window.i18n && typeof window.i18n.setLang === 'function') {
+        window.i18n.setLang(nextLang);
+      } else if (window.i18n) {
+        window.i18n.current = nextLang;
+        if (typeof window.i18n.apply === 'function') window.i18n.apply();
+      }
+
+      updateButtonLabel(nextLang);
+      window.location.reload();
+    });
+
+    function updateButtonLabel(currentLang) {
+      var span = langBtn.querySelector('span');
+      if (span) {
+        span.textContent = currentLang === 'es' ? 'EN' : 'ES';
+      }
+    }
+  });
+
+})();
+</script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

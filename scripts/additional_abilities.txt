@@ -1,0 +1,368 @@
+ADDITIONAL ABILITY (ENGLISH) — ZZZ Agents
+Fuente: https://www.prydwen.gg/zenless/characters
+======================================================================
+
+SLUG WEB: anby-demara -> BASE DATOS: ANBY DEMARA
+--------------------------------------------------
+Habilidad: Parallel Connection
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: When Anby's Dodge Counter hits an enemy, she gains an extra 7.2 Energy. This effect can trigger once every 5s.
+
+======================================================================
+
+SLUG WEB: billy-kid -> BASE DATOS: BILLY KID
+--------------------------------------------------
+Habilidad: Team Starlight
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: After Billy uses a Chain Attack, the DMG of his next Ultimate is increased by 50%, stacking up to 2 times. This effect resets whenever an Ultimate is activated.
+
+======================================================================
+
+SLUG WEB: nicole-demara -> BASE DATOS: NICOLE DEMARA
+--------------------------------------------------
+Habilidad: Hare of Many Burrows
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: When Nicole's Core Passive: Mechanical Case applies a debuff to an enemy, all squad members deal 25% more Ether DMG to the target for 3.5s.
+
+======================================================================
+
+SLUG WEB: nekomata -> BASE DATOS: NEKOMATA
+--------------------------------------------------
+Habilidad: Catwalk
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: After any character inflicts Assault, increases the DMG of Nekomata's next EX Special Attack by 35%, stacking up to 2 times.
+
+======================================================================
+
+SLUG WEB: anton -> BASE DATOS: ANTON IVANOV
+--------------------------------------------------
+Habilidad: Teamwork
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: While Anton is in Burst Mode, for every 4 critical hits, the next attack hitting Shocked enemies triggers an additional bout of Shock DMG at 45% of the original DMG. This effect can be triggered once every 0.5s.
+
+======================================================================
+
+SLUG WEB: ben -> BASE DATOS: BEN BIGGER
+--------------------------------------------------
+Habilidad: Contractual Agreement
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: While the Shield from Core Passive: Guardian is in effect, the character's CRIT Rate is increased by 16%.
+
+======================================================================
+
+SLUG WEB: grace-howard -> BASE DATOS: GRACE HOWARD
+--------------------------------------------------
+Habilidad: Tech Support Dept.
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: When Grace's EX Special Attack hits an enemy, the next time that target is afflicted with Shock that instance of Shock DMG is increased by 18%, stacking up to 2 times. This effect can trigger on each enemy only once per skill use, and all stacks reset when the Shock state ends. Potential Potential Awakened Potential: Overclocked Engineering Engine Lv. 1 At Potential level 1, the character unlocks all of their kit and gameplay changes, but has no Additional Ability stat enhancements.
+
+======================================================================
+
+SLUG WEB: koleda -> BASE DATOS: KOLEDA BELOBOG
+--------------------------------------------------
+Habilidad: Belobog Management
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction or is a Rupture character: When the explosion from Koleda's EX Special Attack hits an enemy, it applies a debuff to the target. While the target is Stunned, all squad members' Chain Attacks deal 35% more DMG to the target. This effect can stack up to 2 times and resets when the Stunned effect ends.
+
+======================================================================
+
+SLUG WEB: corin -> BASE DATOS: CORIN WICKES
+--------------------------------------------------
+Habilidad: Cleanup Assistance
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: Corin deals 35% more DMG to Stunned enemies.
+
+======================================================================
+
+SLUG WEB: rina -> BASE DATOS: RINA
+--------------------------------------------------
+Habilidad: Banquet of Perfection
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: Increases the duration of Shock inflicted on enemies by any character by 3s. When Shocked enemies are on the field, all squad members' Electric DMG increases by 10%.
+
+======================================================================
+
+SLUG WEB: ellen -> BASE DATOS: ELLEN JOE
+--------------------------------------------------
+Habilidad: Rising Storm
+Descripción Limpia (EN): When another character in your squad is a Stun character or shares the same Attribute or Faction: When Ellen deals Ice DMG, subsequent Ice DMG increases by 3% for 10s. This effect can stack up to 10 times, and repeated triggers reset the duration. Potential Potential Potential Awakening: Permafrost Zone Lv. 1 At Potential level 1, the character unlocks all of their kit and gameplay changes, but has no Additional Ability stat enhancements.
+
+======================================================================
+
+SLUG WEB: soukaku -> BASE DATOS: SOUKAKU
+--------------------------------------------------
+Habilidad: Group Set Meal
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: When Soukaku consumes Vortex to activate Fly the Flag, the Ice DMG of the squad is increased by 20% for 22s..
+
+======================================================================
+
+SLUG WEB: soldier-11 -> BASE DATOS: SOLDIER 11
+--------------------------------------------------
+Habilidad: Fields of Fire
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: Soldier 11 deals 10% more Fire DMG. When attacking Stunned enemies, this effect is further enhanced by an additional 22.5%. Potential Potential Awakened Potential: Infernal Blaze Lv. 1 At Potential level 1, the character unlocks all of their kit and gameplay changes, but has no Additional Ability stat enhancements.
+
+======================================================================
+
+SLUG WEB: lucy -> BASE DATOS: LUCY
+--------------------------------------------------
+Habilidad: Batter Up!
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction or is a Rupture character: The guard boars inherit Lucy's CRIT Rate and CRIT DMG.
+
+======================================================================
+
+SLUG WEB: piper -> BASE DATOS: PIPER WHEEL
+--------------------------------------------------
+Habilidad: Synced Acceleration
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: When Piper has 20 or more stacks of Power, all squad members' DMG is increased by 18%.
+
+======================================================================
+
+SLUG WEB: zhu-yuan -> BASE DATOS: ZHU YUAN
+--------------------------------------------------
+Habilidad: Tactical Coordination
+Descripción Limpia (EN): When another character in your squad is a Support character or shares the same faction: Zhu Yuan's CRIT Rate is increased by 30% for 10s after using an EX Special Attack, Chain Attack, or Ultimate.
+
+======================================================================
+
+SLUG WEB: qingyi -> BASE DATOS: QINGYI
+--------------------------------------------------
+Habilidad: Three Verses of
+Descripción Limpia (EN): Farewell at Yang Pass Activated when there is at least 1 Attack-type character or a character from the same faction in your squad: Basic Attacks deal 20% increased Daze. If Qingyi's Impact is greater than 120, each point over increases her Attack by 6, up to a maximum of 600.
+
+======================================================================
+
+SLUG WEB: seth -> BASE DATOS: SETH LOWELL
+--------------------------------------------------
+Habilidad: High Spirit
+Descripción Limpia (EN): When another character in your squad shares the same Attribute or Faction: When Seth's Chain Attack: Final Judgement or finishing strike during Basic Attack: Lightning Strike - Electrified hits an enemy, the target's Anomaly Buildup RES to all Attributes is reduced by 20%, lasting 20s.
+
+======================================================================
+
+SLUG WEB: jane-doe -> BASE DATOS: JANE DOE
+--------------------------------------------------
+Habilidad: Sore Spot
+Descripción Limpia (EN): When there are other Anomaly Agents or Agents of the same faction in the squad: Jane's Anomaly Buildup Rate is increased by 15%. When the enemy is already suffering from an Attribute Anomaly, Jane's Anomaly Buildup towards the target is increased by an additional 15%.
+
+======================================================================
+
+SLUG WEB: caesar -> BASE DATOS: CAESAR KING
+--------------------------------------------------
+Habilidad: Battle Spirit
+Descripción Limpia (EN): When another character in your squad can activate Defensive Assist or shares the same Faction: When Caesar activates Perfect Block, Retaliation, Defensive Assist, or Basic Attack: Dead End, she applies a Debuff effect to enemies within a 7m radius, increasing the damage they take from all teammates by 25% for 30s.
+
+======================================================================
+
+SLUG WEB: burnice -> BASE DATOS: BURNICE WHITE
+--------------------------------------------------
+Habilidad: Fire Kindling
+Descripción Limpia (EN): When another character in your squad is an Anomaly character or shares the same Faction: When Burnice's Basic Attack: Mixed Flame Blend, EX Special Attack: Intense Heat Stirring Method or EX Special Attack: Intense Heat Stirring Method - Double Shot hits an enemy, or when the Afterburn effect is triggered, the move's accumulated Anomaly Buildup increases by 65%. When any squad member applies the Burn effect to an enemy, the duration of that effect is extended by 3s. Potential Potential Awakened Potential: Boiling Point Party Lv. 1 At Potential level 1, the character unlocks all of their kit and gameplay changes, but has no Additional Ability stat enhancements.
+
+======================================================================
+
+SLUG WEB: yanagi -> BASE DATOS: YANAGI
+--------------------------------------------------
+Habilidad: Gessou
+Descripción Limpia (EN): When another character in your squad is an Anomaly character or shares the same attribute: After switching stances, when Yanagi hits an enemy with Basic Attack: Tsukuyomi Kagura, Anomaly Buildup increases by 45% for 8s.
+
+======================================================================
+
+SLUG WEB: lighter -> BASE DATOS: LIGHTER
+--------------------------------------------------
+Habilidad: Fighting Spirit
+Descripción Limpia (EN): When another character in your squad is an Attack character or shares the same Faction: While under the Morale Burst state, when the 5th hit of Lighter's Basic Attack hits an enemy, all squad members gain a stack of Elation, stacking up to 20 times and lasting 30s. Repeated triggers reset the duration. For each stack of Elation, an Agent's Ice DMG and Fire DMG increase by 1.25%. When obtaining Elation, if Lighter's Impact exceeds 170, every additional 10 points of Impact will increase the buff effect provided by each stack of Elation by an extra 0.25%. When any squad member launches a Chain Attack, it will refresh the duration of all squad members' Elation. Elation can increase the Ice DMG and Fire DMG of Agents by a maximum of.
+
+======================================================================
+
+SLUG WEB: harumasa -> BASE DATOS: HARUMASA
+--------------------------------------------------
+Habilidad: Overclock
+Descripción Limpia (EN): When another character in your squad is a Stun or Anomaly character: When Harumasa's attacks hit Stunned enemies or enemies under Attribute Anomaly, his DMG increases by 40%. When Harumasa's Falling Feather hits Stunned enemies or enemies under Attribute Anomaly, it will apply 2 stacks of Electro Prison to the target.
+
+======================================================================
+
+SLUG WEB: miyabi -> BASE DATOS: MIYABI
+--------------------------------------------------
+Habilidad: Bask in Frost
+Descripción Limpia (EN): When another character in your squad is a Support character or shares the same faction: Basic Attack: Shimotsuki DMG increases by 60%. When any squad member triggers Disorder, Hoshimi Miyabi obtains 2 points of Fallen Frost and Basic Attack: Shimotsuki during the next Shimotsuki Stance will ignore 30% of the target's Ice Res.
+
+======================================================================
+
+SLUG WEB: astra-yao -> BASE DATOS: ASTRA YAO
+--------------------------------------------------
+Habilidad: Moonlit Frenzy
+Descripción Limpia (EN): When another character in your squad is an Attack, Anomaly, or Rupture character: When Energy is consumed to trigger a Precise Assist or Basic Attack: Finale, Astra Yao will additionally follow up with 1 Tremolo and 3 Tone Clusters.
+
+======================================================================
+
+SLUG WEB: evelyn -> BASE DATOS: EVELYN CHEVALIER
+--------------------------------------------------
+Habilidad: Ambush Point
+Descripción Limpia (EN): When another character in your squad is a Stun or Support character: Evelyn's Chain Attack and Ultimate DMG increases by 30%. When Evelyn's CRIT Rate is at or over 80%, the DMG multiplier for her Chain Attack and Ultimate increases to 125% of the original value.
+
+======================================================================
+
+SLUG WEB: pulchra -> BASE DATOS: PULCHRA FELLINI
+--------------------------------------------------
+Habilidad: Business Partner
+Descripción Limpia (EN): When another character in your squad is an Attack or Rupture character or shares the same Faction: When Pulchra hits enemies with Special Attack: Rending Claw - Nightmare Shadow, an EX Special Attack, Assist Follow-Up, Chain Attack, or Ultimate, it applies the Binding Trap effect for 15s. After applying Binding Trap, all units' Aftershock DMG against the target is increased by 30%.
+
+======================================================================
+
+SLUG WEB: anby-demara-soldier-0 -> BASE DATOS: SOLDIER 0 - ANBY
+--------------------------------------------------
+Habilidad: Voltage Surge
+Descripción Limpia (EN): When another character in your squad is a Stun or Support character: Soldier 0 - Anby's CRIT Rate increases by 10%. When the current active character is Soldier 0 - Anby, all squad members' Aftershocks deal 25% more DMG to enemies marked with Silver Star. Soldier 0 - Anby's Chain Attack and Ultimate are treated as Aftershock DMG. Potential Potential Awakened Potential: Electropulse Lv. 1 At Potential level 1, the character unlocks all of their kit and gameplay changes, but has no Additional Ability stat enhancements.
+
+======================================================================
+
+SLUG WEB: trigger -> BASE DATOS: TRIGGER
+--------------------------------------------------
+Habilidad: Silver Lantern's Gaze
+Descripción Limpia (EN): When another character in your squad is an Attack character or shares the same attribute: When Trigger's CRIT Rate exceeds 40%, each 1% CRIT Rate above this threshold increases her Daze dealt by Aftershocks by 1.5%, up to a maximum increase of 75%.
+
+======================================================================
+
+SLUG WEB: vivian -> BASE DATOS: VIVIAN
+--------------------------------------------------
+Habilidad: Prophetic Tears
+Descripción Limpia (EN): When another character in your squad is an Anomaly character or shares the same attribute: Whenever another squad menber applies Attribute Anomaly to an enemy, Vivian will consume 1 Guard Feather to launch Basic Attack: Featherbloom on the target. This can trigger once every 0.5s. Corruption DMG dealt by all squad members and the Corruption status' Disorder DMG increases by 12%.
+
+======================================================================
+
+SLUG WEB: hugo -> BASE DATOS: HUGO
+--------------------------------------------------
+Habilidad: Prelude to Finality
+Descripción Limpia (EN): When another character in your squad is a Stun character or shares the same attribute: Chain Attack: Trick of Fate's DMG increases by 15%, with a further increase of 35% against normal enemies. When Totalize is triggered, the DMG dealt by the skill increases by 40%. EX Special Attack: Soul Hunter - Punishment generates an additional 20 Energy when triggering Totalize on normal enemies. The Energy generation effect can trigger once every 30s.
+
+======================================================================
+
+SLUG WEB: pan-yinhu -> BASE DATOS: PAN YINHU
+--------------------------------------------------
+Habilidad: Iron Stomach
+Descripción Limpia (EN): When another character in your squad is a Rupture character or shares the same Faction: When Pan Yinhu hits an enemy with Special Attack: Touch of Death, the enemy suffers the Depleted Qi effect, increasing all DMG against the target by 20%. Each hit of Special Attack: Touch of Death inflicts a 10s Depleted Qi effect. This effect can't stack, but repeated hits on the same enemy will extend the duration.
+
+======================================================================
+
+SLUG WEB: yixuan -> BASE DATOS: YIXUAN
+--------------------------------------------------
+Habilidad: Auric Ink Undercurrent
+Descripción Limpia (EN): When another character in your squad is a Stun, Support, or Defense character: When a squad member uses an Ultimate, Yixuan continuously recovers 2 Adrenaline over 10s. If Yixuan is switched out by a Perfect Assist, she automatically follows up with a lightning strike attack, dealing DMG equal to 225% of her Sheer Force and restoring an additional 5 Adrenaline. EX Special Attack: Cloud-Shaper and EX Special Attack: Ashen Ink Becomes Shadows deal 30% increased DMG to Stunned enemies. After activating her Ultimate, Yixuan enters the Meditation state, increasing her CRIT DMG by 40% for 15s.
+
+======================================================================
+
+SLUG WEB: ju-fufu -> BASE DATOS: JU FUFU
+--------------------------------------------------
+Habilidad: Aura of Authority
+Descripción Limpia (EN): When another character in your squad is an Attack or Rupture character: The maximum Decibels for all characters in the squad increases by 1,000. When an Attack or Rupture character uses an Ultimate, that character gains 300 Decibels.
+
+======================================================================
+
+SLUG WEB: ukinami-yuzuha -> BASE DATOS: UKINAMI YUZUHA
+--------------------------------------------------
+Habilidad: The More the Merrier
+Descripción Limpia (EN): When another character in your squad is an Anomaly character or shares the same Faction: If Yuzuha's Anomaly Mastery exceeds 100, every point over increases the Anomaly Buildup Rate of characters with Tanuki Wish by 0.2%, up to a maximum of 20%, and all Attribute Anomaly DMG and Disorder DMG by 0.2%, up to a maximum of 20%. When Yuzuha's Anomaly Mastery is at 200, she grants the full buff effect.
+
+======================================================================
+
+SLUG WEB: alice -> BASE DATOS: ALICE THYMEFIELD
+--------------------------------------------------
+Habilidad: Mystery Hunt
+Descripción Limpia (EN): When another character in your squad is an Anomaly or Support character: When any squad member triggers Disorder, Alice gains 30 Blade Etiquette. If Alice's Anomaly Mastery exceeds 140, each additional point grants her 1.6 Anomaly Proficiency. Upon entering the battlefield, Alice gains 300 Blade Etiquette. This effect can trigger once every 180s in Investigation Zone mode.
+
+======================================================================
+
+SLUG WEB: seed -> BASE DATOS: SEED
+--------------------------------------------------
+Habilidad: Surprise Strike
+Descripción Limpia (EN): When another Attack Character is in your squad: When Seed deals DMG as the active character, restore 2 Energy to the Vanguard. This effect can trigger once every 1s. Seed's Basic Attack: Falling Petals - Slaughter, Basic Attack: Falling Petals - Downfall, and Ultimate: Clockwork Garden - Bloom! deal 30% increased DMG and ignore 25% of enemy Electric RES.
+
+======================================================================
+
+SLUG WEB: orphie-and-magus -> BASE DATOS: ORPHIE & MAGUS
+--------------------------------------------------
+Habilidad: Forged in Flames
+Descripción Limpia (EN): When another character in your squad is a Stun or Support character: Aftershock DMG dealt by Agents with Zeroed In ignores 25% DEF.
+
+======================================================================
+
+SLUG WEB: lucia -> BASE DATOS: LUCIA ELOWEN
+--------------------------------------------------
+Habilidad: Ballad of the Long Night
+Descripción Limpia (EN): When another character in your squad is a Rupture or Stun character: When applying Darkbreaker, additionally applies a 30% CRIT DMG increase effect.
+
+======================================================================
+
+SLUG WEB: manato -> BASE DATOS: KOMANO MANATO
+--------------------------------------------------
+Habilidad: Rekindled Heart
+Descripción Limpia (EN): When another character in your squad is a Stun or Support character: When Manato uses his Ultimate, he gains 8 stacks of Remnant Flame, and when using a Chain Attack, he gains 4 stacks of Remnant Flame, lasting 60s, stacking up to 20 times. Repeated triggers reset the duration. While launching Basic Attack: Blazing Wind - Misty Slash or during the consecutive slashes of an Assist Follow-Up, if his HP is below 100% of Max HP, one stack of Remnant Flame is consumed to restore 2% of his Max HP.
+
+======================================================================
+
+SLUG WEB: yidhari -> BASE DATOS: YIDHARI MURPHY
+--------------------------------------------------
+Habilidad: Narrative Completion
+Descripción Limpia (EN): When another character in your squad is a Stun or Support character: When Yidhari's HP falls below 50%, CRIT DMG increases by 30% and DMG taken is reduced by 25%. While Yidhari is within Ether Veil: Wellspring, she gains the following additional effect: After the level 3 charged attack of Yidhari's Basic Attack: Frostbite Embrace or EX Special Attack: Glacial Crush, an icy tentacle is summoned to attack, dealing extra damage. This effect can trigger once every 12s. The above skill is considered an EX Special Attack, the DMG multiplier increases based on the EX Special Attack's level.
+
+======================================================================
+
+SLUG WEB: dialyn -> BASE DATOS: DIALYN
+--------------------------------------------------
+Habilidad: External Line
+Descripción Limpia (EN): When another character in your squad is an Attack or Rupture character or shares the same Faction: Dialyn's EX Special Attack CRIT DMG is increased by 50%. When an EX Special Attack or Ultimate is activated, all squad members gain the Overwhelmingly Positive effect. While Overwhelmingly Positive is active, DMG dealt is increased by 40% for 15s. When Dialyn uses an EX Special Attack or Ultimate while Overwhelmingly Positive is active, if the remaining duration of Overwhelmingly Positive is less than 35s, its duration is extended by 10s. When a heavy attack from EX Special Attack: Rock, EX Special Attack: Scissors, or EX Special Attack: Paper! hits, additional DMG is dealt based on the previous squad member's Specialty: If the squad member is an Attack Agent, EX Special Attack: Rock, EX Special Attack: Scissors, and EX Special Attack: Paper! deal additional DMG equal to 320% of that Attack Agent's ATK. If the squad member is a Rupture Agent, EX Special Attack: Rock, EX Special Attack: Scissors, and EX Special Attack: Paper! deal additional DMG equal to 400% of that Rupture Agent's Sheer Force.
+
+======================================================================
+
+SLUG WEB: banyue -> BASE DATOS: BANYUE
+--------------------------------------------------
+Habilidad: Mountain's Zenith
+Descripción Limpia (EN): When another character in your squad is a Stun or Support character: While in the Visage of Wrath state, when Banyue consumes Mountain's Might to unleash an EX Special Attack through a Basic Attack branch or quick input commands, he gains one stack of Vidyaraja. Each stack of Vidyaraja increases his Fire DMG by 5%, stacking up to 3 times and lasting 8s. Repeated triggers reset the duration.
+
+======================================================================
+
+SLUG WEB: ye-shunguang -> BASE DATOS: YE SHUNGUANG
+--------------------------------------------------
+Habilidad: Shadowtrace Flight
+Descripción Limpia (EN): When another character in your squad is a Support or Defense character: When a squadmate activates any Ether Veil, gain 3 points of Qingming Sword Force. If already in the Enlightened Mind state, this is instead converted into 3 stacks of Bearer.
+
+======================================================================
+
+SLUG WEB: zhao -> BASE DATOS: ZHAO
+--------------------------------------------------
+Habilidad: Crystallization
+Descripción Limpia (EN): When another character in your squad is an Attack, Anomaly, or Support character: When Zhao is within any Ether Veil, the whole squad's DMG increases by 10%. If Zhao's initial Max HP exceeds 15,000, every additional 400 initial Max HP increases this DMG bonus by an additional 1%, up to a total maximum increase of 40%. This bonus reaches its maximum when Zhao's initial Max HP reaches 27,000.
+
+======================================================================
+
+SLUG WEB: sunna -> BASE DATOS: SUNNA
+--------------------------------------------------
+Habilidad: Daydreamer's Counterpoint
+Descripción Limpia (EN): When another character in your squad is an Attack character or shares the same Faction: When characters inside Ether Veil: Delusion Reprise land attacks on enemies, the target's Stun DMG Multiplier increases by 30% for 40s. When Sunna enters the battlefield, she gains 15 Energy. In Investigation Zone mode, the effect can trigger once every 180s.
+
+======================================================================
+
+SLUG WEB: aria -> BASE DATOS: ARIA
+--------------------------------------------------
+Habilidad: Collaborative Stage
+Descripción Limpia (EN): When another character in your squad is a Stun or Support character, or shares the same Faction: When Ether Veil is activated, 4 Fandom Power are generated on the field. This can trigger once every 1s. When any squad member applies Corruption to an enemy, its duration is extended by 3s.
+
+======================================================================
+
+SLUG WEB: nangong-yu -> BASE DATOS: NANGONG YU
+--------------------------------------------------
+Habilidad: Angel Captain
+Descripción Limpia (EN): When another character in your squad is an Anomaly character or shares the same Faction: Any squad member's attack against a Stunned enemy has 30% increased Anomaly Buildup Rate. Chain Attacks against a Stunned enemy have an additional 30% increased Anomaly Buildup Rate. When any squad member Stuns an enemy, gain 2 stacks of Dance Prowess, up to a maximum of 2 stacks, lasting 15s. With Dance Prowess, when a heavy attack from Nangong Yu's EX Special Attack: The Unbearable Weight of Love, Basic Attack: Adorable Explosive Impact, or Quick Assist: Emergency Save hits an enemy that is both Stunned and affected by an Attribute Anomaly, 1 stack of Dance Prowess is consumed to trigger the special Disorder effect Polarity Disorder against all enemies who meet the conditions. This deals DMG equal to 25% of the original Disorder DMG, and triggers the previous squad member's Quick Assist. Polarity Disorder does not clear the target's Attribute Anomaly. If the skill fails to trigger Polarity Disorder, Dance Prowess will not be consumed. When Nangong Yu has Dance Prowess, the next time she switches to the field, she will immediately perform the first charged hit of Basic Attack: Adorable Explosive Impact, which will always trigger precise charging. When any squad member Stuns an enemy, Nangong Yu's next EX Special Attack will not consume Energy. This effect lasts 15s and can trigger once every 15s. When Nangong Yu and Aria are in the same squad, if Aria's Basic Attack: Perfect Pitch heavy attack hits an enemy that is both Stunned and affected by an Attribute Anomaly, and Nangong Yu fully participates in the attack, 1.
+
+======================================================================
+
+SLUG WEB: cissia -> BASE DATOS: CISSIA
+--------------------------------------------------
+Habilidad: Festering Venom
+Descripción Limpia (EN): When another character in your squad is a Stun character or shares the same attribute: While possessing Venom, increases all squad members' CRIT DMG by 40%, with Cissia gaining an additional 10%. The effect lasts until 30s after Venom is depleted.
+
+======================================================================
+
+SLUG WEB: promeia -> BASE DATOS: PROMEIA
+--------------------------------------------------
+Habilidad: Vessel of Ice
+Descripción Limpia (EN): When another character in your squad is an Anomaly or Support character: When using an EX Special Attack, Promeia's Ice Anomaly Buildup Rate increases by 30% for 30s. Repeated triggers refresh the duration. When any squad member applies the Frostbite effect to an enemy, its duration is increased by 3s. When Promeia's EX Special Attack hits an enemy, it inflicts Presumption of Guilt. When any squad member triggers Abloom on a target with Presumption of Guilt, it ignores 40% of the target's DEF. Presumption of Guilt lasts 30s, and repeated triggers refresh the duration.
+
+======================================================================
+
+SLUG WEB: billy-starlight -> BASE DATOS: STARLIGHT BILLY
+--------------------------------------------------
+Habilidad: Blazing Starlight
+Descripción Limpia (EN): When another character in your squad is a Stun, Defense, or Support character: Hitting an enemy with EX Special Attack: Cool Wheelie, the 4th hit of Basic Attack: Knight's Technique, Chain Attack, or Ultimate grants 1 stack of Starlight for 45s, up to a maximum of 2 stacks, Only one stack can be obtained per use of a skill. Each stack increases the DMG of Chain Attacks, Ultimates, EX Special Attacks, and Basic Attack: Full-Throttle Starlight by 20%.
+
+======================================================================
+

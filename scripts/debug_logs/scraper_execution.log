@@ -1,0 +1,59 @@
+2026-06-30 04:31:55,743 [INFO] Iniciando motor de Playwright...
+2026-06-30 04:31:56,355 [INFO] [1/5] Procesando agente: Anby Demara (https://www.prydwen.gg/zenless/characters/anby-demara)
+2026-06-30 04:31:56,674 [INFO]   -> HTTP Status: 403
+2026-06-30 04:31:56,675 [ERROR]   -> [ERROR HTTP] Código denegado 403. Cloudflare podría estar bloqueando.
+2026-06-30 04:32:03,678 [WARNING]   -> Tiempo de espera agotado para el selector visual. Intentando leer HTML de igual forma.
+2026-06-30 04:32:03,684 [WARNING] [anby-demara] El texto plano de la página NO contiene la frase 'Additional Ability'. Posible bloqueo o rediseño.
+2026-06-30 04:32:03,684 [INFO]   -> Descripción vacía. Re-intentando con espera de renderizado de 3 segundos...
+2026-06-30 04:32:06,693 [WARNING] [anby-demara] El texto plano de la página NO contiene la frase 'Additional Ability'. Posible bloqueo o rediseño.
+2026-06-30 04:32:06,693 [ERROR]   ❌ IGNORADO: No se obtuvo una habilidad válida para Anby Demara.
+2026-06-30 04:32:06,811 [INFO]   📷 Evidencias de error generadas en 'debug_logs/' para anby-demara.
+2026-06-30 04:32:06,812 [INFO] [2/5] Procesando agente: Billy Kid (https://www.prydwen.gg/zenless/characters/billy-kid)
+2026-06-30 04:32:06,876 [INFO]   -> HTTP Status: 403
+2026-06-30 04:32:06,876 [ERROR]   -> [ERROR HTTP] Código denegado 403. Cloudflare podría estar bloqueando.
+2026-06-30 04:32:13,880 [WARNING]   -> Tiempo de espera agotado para el selector visual. Intentando leer HTML de igual forma.
+2026-06-30 04:32:13,887 [WARNING] [billy-kid] El texto plano de la página NO contiene la frase 'Additional Ability'. Posible bloqueo o rediseño.
+2026-06-30 04:32:13,887 [INFO]   -> Descripción vacía. Re-intentando con espera de renderizado de 3 segundos...
+2026-06-30 04:32:16,896 [WARNING] [billy-kid] El texto plano de la página NO contiene la frase 'Additional Ability'. Posible bloqueo o rediseño.
+2026-06-30 04:32:16,896 [ERROR]   ❌ IGNORADO: No se obtuvo una habilidad válida para Billy Kid.
+2026-06-30 04:32:16,928 [INFO]   📷 Evidencias de error generadas en 'debug_logs/' para billy-kid.
+2026-06-30 04:32:16,928 [INFO] [3/5] Procesando agente: Nicole Demara (https://www.prydwen.gg/zenless/characters/nicole-demara)
+2026-06-30 04:32:16,991 [INFO]   -> HTTP Status: 403
+2026-06-30 04:32:16,992 [ERROR]   -> [ERROR HTTP] Código denegado 403. Cloudflare podría estar bloqueando.
+2026-06-30 04:32:23,994 [WARNING]   -> Tiempo de espera agotado para el selector visual. Intentando leer HTML de igual forma.
+2026-06-30 04:32:24,000 [WARNING] [nicole-demara] El texto plano de la página NO contiene la frase 'Additional Ability'. Posible bloqueo o rediseño.
+2026-06-30 04:32:24,000 [INFO]   -> Descripción vacía. Re-intentando con espera de renderizado de 3 segundos...
+2026-06-30 04:32:27,007 [WARNING] [nicole-demara] El texto plano de la página NO contiene la frase 'Additional Ability'. Posible bloqueo o rediseño.
+2026-06-30 04:32:27,007 [ERROR]   ❌ IGNORADO: No se obtuvo una habilidad válida para Nicole Demara.
+2026-06-30 04:32:27,045 [INFO]   📷 Evidencias de error generadas en 'debug_logs/' para nicole-demara.
+2026-06-30 04:32:27,045 [INFO] [4/5] Procesando agente: Nekomata (https://www.prydwen.gg/zenless/characters/nekomata)
+2026-06-30 04:32:27,110 [INFO]   -> HTTP Status: 403
+2026-06-30 04:32:27,110 [ERROR]   -> [ERROR HTTP] Código denegado 403. Cloudflare podría estar bloqueando.
+2026-06-30 04:32:28,818 [ERROR] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+2026-06-30 04:40:10,398 [INFO] Iniciando motor de Playwright...
+2026-06-30 04:40:10,973 [INFO] [1/52] Procesando agente: Anby Demara
+2026-06-30 04:40:11,833 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:12,834 [INFO] [2/52] Procesando agente: Billy Kid
+2026-06-30 04:40:13,553 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:14,554 [INFO] [3/52] Procesando agente: Nicole Demara
+2026-06-30 04:40:15,717 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:16,718 [INFO] [4/52] Procesando agente: Nekomata
+2026-06-30 04:40:17,710 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:18,711 [INFO] [5/52] Procesando agente: Anton Ivanov
+2026-06-30 04:40:19,485 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:20,486 [INFO] [6/52] Procesando agente: Ben Bigger
+2026-06-30 04:40:20,973 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:21,974 [INFO] [7/52] Procesando agente: Grace Howard
+2026-06-30 04:40:23,211 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:24,212 [INFO] [8/52] Procesando agente: Koleda Belobog
+2026-06-30 04:40:25,363 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:26,364 [INFO] [9/52] Procesando agente: Corin Wickes
+2026-06-30 04:40:27,609 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:28,611 [INFO] [10/52] Procesando agente: Rina
+2026-06-30 04:40:29,761 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...
+2026-06-30 04:40:30,763 [INFO] [11/52] Procesando agente: Ellen Joe
+2026-06-30 04:40:32,139 [INFO]   ✓ EXTRAÍDO: When another character in your squad is a Stu...
+2026-06-30 04:40:33,140 [INFO] [12/52] Procesando agente: Soukaku
+2026-06-30 04:40:34,349 [INFO]   ✓ EXTRAÍDO: When another character in your squad shares t...

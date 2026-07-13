@@ -1,384 +1,138 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador - ZZZ Nexus</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0a0a0c;
-    --panel: #131316;
-    --line: #2a2a2f;
-    --yellow: #f5d90a;
-    --magenta: #ff3864;
-    --cyan: #3ad6d9;
-    --text: #f0eee6;
-    --muted: #8a8a93;
-  }
+{% extends 'teambuilder/base.html' %}
+{% load static %}
 
-  * { box-sizing: border-box; }
+{% block title %}Simulador - ZZZ Nexus{% endblock %}
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    background-image:
-      radial-gradient(circle, rgba(245,217,10,0.08) 1px, transparent 1px);
-    background-size: 14px 14px;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    padding: 32px 24px 100px;
-  }
+{% block extra_styles %}
+<link rel="stylesheet" href="{% static 'teambuilder/css/builder.css' %}">
+{% endblock %}
 
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-  }
+{% block canal_code %}NX-03 // SIMULADOR_MANUAL{% endblock %}
 
-  .channel {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    padding: 0 2px;
-  }
+{% block header_title %}<span data-i18n="Elige">Elige</span> <span data-i18n="3 Agentes">3 Agentes</span>{% endblock %}
 
-  .channel .live { color: var(--magenta); }
+{% block header_subtitle %}<span data-i18n="Selecciona exactamente tres agentes para evaluar sinergia">Selecciona exactamente tres agentes para evaluar sinergia</span>{% endblock %}
 
-  .channel .live::before {
-    content: "●";
-    margin-right: 6px;
-    animation: blink 1.4s infinite;
-  }
+{% block nav_actions %}
+  <a class="collection-link" href="{% url 'user_collection' %}"><i class="bi bi-folder2-open"></i> <span data-i18n="Mi Colección">Mi Colección</span></a>
+{% endblock %}
 
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-  }
-
-  header {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    padding: 28px 32px;
-    margin-bottom: 28px;
-    box-shadow: 6px 6px 0 var(--cyan);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  h1 {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 30px;
-    line-height: 1.05;
-    text-transform: uppercase;
-    margin: 0;
-  }
-
-  h1 span { color: var(--cyan); }
-
-  .subtitle {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    margin: 6px 0 0;
-    letter-spacing: 0.04em;
-  }
-
-  a.back {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text);
-    text-decoration: none;
-    border: 1px solid var(--line);
-    padding: 9px 14px;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-
-  a.back:hover, a.back:focus-visible {
-    border-color: var(--yellow);
-    color: var(--yellow);
-  }
-
-  a.back:focus-visible {
-    outline: 2px solid var(--magenta);
-    outline-offset: 2px;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
-  }
-
-  .pick {
-    position: relative;
-  }
-
-  .pick input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .pick label {
-    display: block;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    padding: 16px;
-    cursor: pointer;
-    transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
-  }
-
-  .pick label:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 var(--line);
-  }
-
-  .pick input:checked + label {
-    border-color: var(--cyan);
-    box-shadow: 4px 4px 0 var(--cyan);
-  }
-
-  .pick input:focus-visible + label {
-    outline: 2px solid var(--magenta);
-    outline-offset: 2px;
-  }
-
-  .pick .portrait {
-    width: calc(100% + 32px);
-    margin: -16px -16px 12px;
-    aspect-ratio: 1 / 1;
-    background: #0e0e11;
-    border-bottom: 1px solid var(--line);
-    overflow: hidden;
-    position: relative;
-  }
-
-  .pick .portrait img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .pick .portrait.placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .pick .check {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 22px;
-    height: 22px;
-    background: rgba(10,10,12,0.85);
-    border: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    color: transparent;
-  }
-
-  .pick input:checked + label .check {
-    background: var(--cyan);
-    border-color: var(--cyan);
-    color: #0a0a0c;
-  }
-
-  .pick input:checked + label .check::before {
-    content: "✓";
-  }
-
-  .pick .name {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 14px;
-    text-transform: uppercase;
-    margin: 0 0 8px;
-    line-height: 1.15;
-  }
-
-  .pick .meta {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .empty {
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-    border: 1px dashed var(--line);
-    padding: 32px;
-    text-align: center;
-  }
-
-  .bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--panel);
-    border-top: 1px solid var(--line);
-    padding: 16px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    z-index: 10;
-  }
-
-  .bar .count {
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-
-  .bar .count strong {
-    color: var(--text);
-  }
-
-  .bar .count.full strong {
-    color: var(--cyan);
-  }
-
-  .bar button {
-    background: var(--cyan);
-    color: #0a0a0c;
-    border: none;
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 13px 28px;
-    cursor: pointer;
-    transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.15s ease;
-  }
-
-  .bar button:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
-
-  .bar button:not(:disabled):hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 2px 2px 0 var(--magenta);
-  }
-
-  .bar button:focus-visible {
-    outline: 2px solid var(--magenta);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .channel .live::before { animation: none; }
-    .pick label:hover { transform: none; }
-    .bar button:not(:disabled):hover { transform: none; }
-  }
-</style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="channel">
-      <span>NX-03 // SIMULADOR_MANUAL</span>
-      <span class="live">EN LÍNEA</span>
+{% block content %}
+  {% if agents %}
+  
+  <div class="simulator-actions">
+    <div class="search-container">
+      <input type="text" id="agent-search" class="search-input" placeholder="Buscar agente, facción, atributo..." data-i18n-placeholder="Buscar agente, facción, atributo...">
+      <span class="search-icon"><i class="bi bi-search"></i></span>
     </div>
-
-    <header>
-      <div>
-        <h1>Elige <span>3 Agentes</span></h1>
-        <p class="subtitle">Selecciona exactamente tres agentes para evaluar sinergia</p>
-      </div>
-      <a class="back" href="{% url 'agent_catalog' %}">← Volver al catálogo</a>
-    </header>
-
-    {% if agents %}
-    <form method="post" id="builder-form">
-      {% csrf_token %}
-      <div class="grid">
-        {% for agent in agents %}
-        <div class="pick">
-          <input type="checkbox" name="agents" value="{{ agent.id }}" id="agent-{{ agent.id }}">
-          <label for="agent-{{ agent.id }}">
-            <span class="check"></span>
-            
-            {% if agent.image %}
-            <div class="portrait">
-              <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
-            </div>
-            {% else %}
-            <div class="portrait placeholder">SIN IMAGEN</div>
-            {% endif %}
-            
-            <p class="name">{{ agent.name }}</p>
-            <div class="meta">
-              <span>{{ agent.rank }}</span>
-              <span>{{ agent.attribute.name }}</span>
-              <span>{{ agent.specialty.name }}</span>
-            </div>
-          </label>
-        </div>
-        {% endfor %}
-      </div>
-
-      <div class="bar">
-        <span class="count" id="count-label">Seleccionados: <strong id="count-num">0</strong> / 3</span>
-        <button type="submit" id="submit-btn" disabled>Generar Equipo</button>
-      </div>
-    </form>
-    {% else %}
-    <p class="empty">No hay agentes disponibles todavía.</p>
-    {% endif %}
   </div>
 
-  <script>
-    (function () {
-      var form = document.getElementById('builder-form');
-      if (!form) return;
-      var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="agents"]'));
-      var countNum = document.getElementById('count-num');
-      var countLabel = document.getElementById('count-label');
-      var submitBtn = document.getElementById('submit-btn');
+  <form method="post" id="builder-form">
+    {% csrf_token %}
+    <div class="grid" id="agents-grid">
+      {% for agent in agents %}
+      <div class="pick" data-search-values="{{ agent.name|lower }} {{ agent.faction.name|lower }} {{ agent.attribute.name|lower }} {{ agent.specialty.name|lower }}">
+        <input type="checkbox" name="agents" value="{{ agent.id }}" id="agent-{{ agent.id }}">
+        
+        <label for="agent-{{ agent.id }}">
+          <span class="rank {% if agent.rank|lower == 's' %}s{% else %}a{% endif %}">{{ agent.rank }}</span>
+          <span class="check"></span>
+          
+          {% if agent.image %}
+          <div class="portrait">
+            <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
+            {% if agent.attribute.icon %}
+            <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+            {% endif %}
+          </div>
+          {% else %}
+          <div class="portrait placeholder" data-i18n="SIN IMAGEN">SIN IMAGEN
+            {% if agent.attribute.icon %}
+            <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+            {% endif %}
+          </div>
+          {% endif %}
+          
+          <p class="name">{{ agent.name }}</p>
+          <div class="meta">
+            <span data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</span>
+            <span data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</span>
+          </div>
+        </label>
+        
+        <button type="button" class="btn-info-modal" data-id="{{ agent.id }}" aria-label="Ver información de {{ agent.name }}"><i class="bi bi-info-circle"></i></button>
+      </div>
+      {% endfor %}
+    </div>
 
-      function update() {
-        var checked = boxes.filter(function (b) { return b.checked; });
-        countNum.textContent = checked.length;
-        countLabel.classList.toggle('full', checked.length === 3);
-        submitBtn.disabled = checked.length !== 3;
-        boxes.forEach(function (b) {
-          b.disabled = !b.checked && checked.length >= 3;
-        });
-      }
+    <div class="bar">
+      <span class="count" id="count-label">
+        <span data-i18n="Seleccionados:">Seleccionados:</span> 
+        <strong id="count-num">0</strong> / 3
+      </span>
+      
+      <div class="bar-actions">
+        <button type="submit" id="submit-btn" disabled data-i18n="Generar Equipo">Generar Equipo</button>
+        <button type="button" id="clear-btn" class="btn-clear" disabled>
+          <i class="bi bi-x-circle"></i> <span data-i18n="Limpiar">Limpiar</span>
+        </button>
+      </div>
+    </div>
+  </form>
+  {% else %}
+  <p class="empty" data-i18n="No hay agentes disponibles todavía.">No hay agentes disponibles todavía.</p>
+  {% endif %}
 
-      boxes.forEach(function (b) {
-        b.addEventListener('change', update);
-      });
+  <div class="modal-overlay" id="agent-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" type="button">&times;</button>
+      <div class="modal-header" id="modal-header"></div>
+      <div class="modal-body" id="modal-body">
+        <div class="modal-title">
+          <span id="modal-name"></span>
+          <span class="rank-badge" id="modal-rank"></span>
+        </div>
+        <div class="modal-stats">
+          <div class="modal-stat">
+            <span class="label" data-i18n="Facción">Facción</span>
+            <span class="value" id="modal-faction"></span>
+          </div>
+          <div class="modal-stat">
+            <span class="label" data-i18n="Atributo">Atributo</span>
+            <span class="value" id="modal-attribute"></span>
+          </div>
+          <div class="modal-stat">
+            <span class="label" data-i18n="Rol">Rol</span>
+            <span class="value" id="modal-specialty"></span>
+          </div>
+        </div>
+        <div class="modal-ability" id="modal-ability">
+          <h4 data-i18n="Habilidad Adicional">Habilidad Adicional</h4>
+          <p id="modal-ability-desc"></p>
+          <div class="modal-ability-req" id="modal-ability-req"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
 
-      update();
-    })();
-  </script>
-</body>
+{% block extra_scripts %}
+<script>
+  window.agentsData = [
+    {% for agent in agents %}
+    {
+      id: {{ agent.id }},
+      name: "{{ agent.name|escapejs }}",
+      rank: "{{ agent.rank|escapejs }}",
+      faction: "{{ agent.faction.name|escapejs }}",
+      attribute: "{{ agent.attribute.name|escapejs }}",
+      specialty: "{{ agent.specialty.name|escapejs }}",
+      ability: "{{ agent.ability_description|escapejs }}",
+      abilityReqs: {{ agent.additional_ability_requirements|safe }},
+      imageUrl: "{% if agent.image %}{{ agent.image.url }}{% endif %}"
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ];
+</script>
+<script src="{% static 'teambuilder/js/builder.js' %}"></script>
+{% endblock %}

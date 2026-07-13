@@ -8,7 +8,7 @@ class FactionAdmin(admin.ModelAdmin):
 
 @admin.register(Attribute)
 class AttributeAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+    list_display = ('name', 'icon')
     search_fields = ('name',)
 
 @admin.register(Specialty)
@@ -36,4 +36,3 @@ class TeamAdmin(admin.ModelAdmin):
     list_filter = ('user', 'created_at')
     search_fields = ('name', 'user__username')
     filter_horizontal = ('agents',)
-

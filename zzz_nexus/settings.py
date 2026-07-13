@@ -49,6 +49,13 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # AÑADE ESTA LÍNEA AL FINAL (asumiendo que tu app se llama 'teambuilder'):
+    #'teambuilder.models.ToggleImagesMiddleware',
+]
+
+AUTHENTICATION_BACKENDS = [
+    'teambuilder.models.EmailOrUsernameBackend', 
+    'django.contrib.auth.backends.ModelBackend',
 ]
 
 ROOT_URLCONF = 'zzz_nexus.urls'
@@ -63,6 +70,7 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                'django.template.context_processors.media',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -70,15 +78,22 @@ TEMPLATES = [
     },
 ]
 
-STATIC_URL = '/static/'
-# Esto le dice a Django que busque en la carpeta 'static' de la raíz
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-]
+# Default primary key field type
+# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Ruta en tu computadora donde se guardarán físicamente las imágenes subidas
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/5.2/howto/static-files/
+
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
 
 WSGI_APPLICATION = 'zzz_nexus.wsgi.application'
 
@@ -116,24 +131,14 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'es-es'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Mexico_City'
 
 USE_I18N = True
 
 USE_TZ = True
 
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.2/howto/static-files/
-
-STATIC_URL = 'static/'
-
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
-
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Authentication configuration
 LOGIN_URL = 'login'
