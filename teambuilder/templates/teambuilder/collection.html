@@ -12,128 +12,194 @@
 
 {% block canal_code %}NX-04 // VITRINA_PERSONAL{% endblock %}
 
-{% block header_subtitle %}<span data-i18n="Tu cuartel operativo de agentes activos y escuadrones tácticos en Nueva Eridu">Tu cuartel operativo de agentes activos y escuadrones tácticos en Nueva Eridu</span>{% endblock %}
+{% block header_subtitle %}<span
+  data-i18n="Tu cuartel operativo de agentes activos y escuadrones tácticos en Nueva Eridu">Tu cuartel operativo de
+  agentes activos y escuadrones tácticos en Nueva Eridu</span>{% endblock %}
 
 {% block nav_actions %}
-  <a href="{% url 'agent_catalog' %}" data-i18n="Catálogo">Catálogo</a>
-  <a href="/builder.html" data-i18n="Simulador">Simulador</a>
+<a href="{% url 'agent_catalog' %}" data-i18n="Catálogo">Catálogo</a>
+<a href="/builder.html" data-i18n="Simulador">Simulador</a>
 {% endblock %}
 
 {% block content %}
-  {% if messages %}
-  <ul class="messages">
-    {% for message in messages %}
-    <li>{{ message }}</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
 
-  {% if my_agents %}
-    <div class="grid">
-      {% for agent in my_agents %}
-      <div class="showcase-card">
-        <span class="rank {% if agent.rank == 'S' %}s{% else %}a{% endif %}">{{ agent.rank }}</span>
-        
-        {% if agent.image %}
-        <div class="portrait">
-          <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
-          {% if agent.attribute.icon %}
-          <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" style="position: absolute; bottom: 8px; left: 8px; width: 40px; height: 40px; object-fit: contain; z-index: 2; image-rendering: auto; filter: drop-shadow(0 0 4px rgba(0,0,0,0.6)); background-color: rgba(10, 10, 12, 0.75); border: 1px solid var(--line); border-radius: 6px; padding: 6px; box-sizing: border-box;" class="attr-icon">
+{% if my_agents %}
+<div class="grid">
+  {% for agent in my_agents %}
+  <div class="showcase-card">
+    <span class="rank {% if agent.rank == 'S' %}s{% else %}a{% endif %}">{{ agent.rank }}</span>
+
+    {% if agent.image %}
+    <div class="portrait">
+      <img src="{{ agent.image.url }}" alt="{{ agent.name }}" loading="lazy">
+      {% if agent.attribute.icon %}
+      <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}"
+        style="position: absolute; bottom: 8px; left: 8px; width: 40px; height: 40px; object-fit: contain; z-index: 2; image-rendering: auto; filter: drop-shadow(0 0 4px rgba(0,0,0,0.6)); background-color: rgba(10, 10, 12, 0.75); border: 1px solid var(--line); border-radius: 6px; padding: 6px; box-sizing: border-box;"
+        class="attr-icon">
+      {% endif %}
+    </div>
+    {% elif agent.image_url %}
+    <div class="portrait">
+      <img src="{{ agent.image_url }}" alt="{{ agent.name }}" loading="lazy">
+      {% if agent.attribute.icon %}
+      <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+      {% endif %}
+    </div>
+    {% else %}
+    <div class="portrait placeholder" data-i18n="SIN IMAGEN">SIN IMAGEN
+      {% if agent.attribute.icon %}
+      <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <p class="name">{{ agent.name }}</p>
+    <div class="meta">
+      <span data-i18n="{{ agent.faction.name }}">{{ agent.faction.name }}</span>
+      <span>&bull;</span>
+      <span data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</span>
+      <span>&bull;</span>
+      <span data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h3 class="section-title">
+  <i class="bi bi-shield"></i> <span data-i18n="Escuadrones Tácticos Guardados">Escuadrones Tácticos Guardados</span>
+</h3>
+
+{% if saved_teams %}
+<div class="teams-list">
+  {% for team in saved_teams %}
+  <div class="saved-team-row">
+    <div class="saved-team-head" style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <span class="saved-team-name">{{ team.name }}</span>
+        <span class="saved-team-date">
+          <span data-i18n="Registrado:">Registrado:</span> {{ team.created_at|date:"d/m/Y H:i" }}
+        </span>
+      </div>
+
+      <!-- Botón / Formulario de Eliminación -->
+      <form action="{% url 'delete_saved_team' team.id %}" method="POST"
+        onsubmit="return confirm('¿Estás seguro de que deseas eliminar el escuadrón {{ team.name }}?');"
+        style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" class="btn-action"
+          style="background: transparent; border: 1px solid #ff2a55; color: #ff2a55; padding: 4px 10px; font-size: 12px; cursor: pointer;">
+          <i class="bi bi-trash"></i> <span data-i18n="Eliminar">Eliminar</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="saved-team-members">
+      {% for agent in team.agents.all %}
+      <div class="team-member-mini">
+        <div class="mini-portrait">
+          {% if agent.image %}
+          <img src="{{ agent.image.url }}" alt="{{ agent.name }}">
+          {% elif agent.image_url %}
+          <img src="{{ agent.image_url }}" alt="{{ agent.name }}">
           {% endif %}
         </div>
-        {% elif agent.image_url %}
-        <div class="portrait">
-          <img src="{{ agent.image_url }}" alt="{{ agent.name }}" loading="lazy">
-          {% if agent.attribute.icon %}
-          <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
-          {% endif %}
-        </div>
-        {% else %}
-        <div class="portrait placeholder" data-i18n="SIN IMAGEN">SIN IMAGEN
-          {% if agent.attribute.icon %}
-          <img src="{{ MEDIA_URL }}icons/{{ agent.attribute.icon }}" alt="{{ agent.attribute.name }}" class="attr-icon">
-          {% endif %}
-        </div>
-        {% endif %}
-        
-        <p class="name">{{ agent.name }}</p>
-        <div class="meta">
-          <span data-i18n="{{ agent.faction.name }}">{{ agent.faction.name }}</span>
-          <span>&bull;</span>
-          <span data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</span>
-          <span>&bull;</span>
-          <span data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</span>
+        <div class="mini-info">
+          <p class="m-name">{{ agent.name }} ({{ agent.rank }})</p>
+          <p class="m-meta">
+            <span data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</span> ·
+            <span data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</span>
+          </p>
         </div>
       </div>
       {% endfor %}
     </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state" style="border-color: var(--cyan); background: rgba(58, 214, 217, 0.02); margin-bottom: 40px;">
+  <p data-i18n="Aún no has guardado ninguna combinación estratégica de escuadrón.">Aún no has guardado ninguna
+    combinación estratégica de escuadrón.</p>
+  <a href="{% url 'automated_recommendation' %}" class="btn-action" style="background: var(--cyan);"
+    data-i18n="Explorar Recomendaciones">Explorar Recomendaciones</a>
+</div>
+{% endif %}
 
-    <h3 class="section-title">
-      <i class="bi bi-shield"></i> <span data-i18n="Escuadrones Tácticos Guardados">Escuadrones Tácticos Guardados</span>
-    </h3>
-    
-    {% if saved_teams %}
-      <div class="teams-list">
-        {% for team in saved_teams %}
-        <div class="saved-team-row">
-          <div class="saved-team-head">
-            <span class="saved-team-name">{{ team.name }}</span>
-            <span class="saved-team-date">
-              <span data-i18n="Registrado:">Registrado:</span> {{ team.created_at|date:"d/m/Y H:i" }}
-            </span>
-          </div>
-          <div class="saved-team-members">
-            {% for agent in team.agents.all %}
-            <div class="team-member-mini">
-              <div class="mini-portrait">
-                {% if agent.image %}
-                  <img src="{{ agent.image.url }}" alt="{{ agent.name }}">
-                {% elif agent.image_url %}
-                  <img src="{{ agent.image_url }}" alt="{{ agent.name }}">
-                {% endif %}
-              </div>
-              <div class="mini-info">
-                <p class="m-name">{{ agent.name }} ({{ agent.rank }})</p>
-                <p class="m-meta">
-                  <span data-i18n="{{ agent.attribute.name }}">{{ agent.attribute.name }}</span> · 
-                  <span data-i18n="{{ agent.specialty.name }}">{{ agent.specialty.name }}</span>
-                </p>
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-        {% endfor %}
-      </div>
-    {% else %}
-      <div class="empty-state" style="border-color: var(--cyan); background: rgba(58, 214, 217, 0.02); margin-bottom: 40px;">
-        <p data-i18n="Aún no has guardado ninguna combinación estratégica de escuadrón.">Aún no has guardado ninguna combinación estratégica de escuadrón.</p>
-        <a href="{% url 'automated_recommendation' %}" class="btn-action" style="background: var(--cyan);" data-i18n="Explorar Recomendaciones">Explorar Recomendaciones</a>
-      </div>
-    {% endif %}
-
-    <div class="info-bar">
-      <span class="count">
-        <span data-i18n="Agentes desbloqueados:">Agentes desbloqueados:</span> <strong>{{ total_owned }}</strong>
-      </span>
-      {% if total_owned >= 3 %}
-        <a href="{% url 'automated_recommendation' %}" class="btn-action">
-          <i class="bi bi-lightbulb"></i> <span data-i18n="Generar Sinergias">Generar Sinergias</span>
-        </a>
-      {% else %}
-        <a href="{% url 'agent_catalog' %}" class="btn-action">
-          <i class="bi bi-plus-circle"></i> <span data-i18n="Agregar más agentes">Agregar más agentes</span>
-        </a>
-      {% endif %}
-    </div>
-
+<div class="info-bar">
+  <span class="count">
+    <span data-i18n="Agentes desbloqueados:">Agentes desbloqueados:</span> <strong>{{ total_owned }}</strong>
+  </span>
+  {% if total_owned >= 3 %}
+  <a href="{% url 'automated_recommendation' %}" id="btn-sinergias" class="btn-action">
+    <i class="bi bi-lightbulb"></i> <span data-i18n="Generar Sinergias">Generar Sinergias</span>
+  </a>
   {% else %}
-    <div class="empty-state">
-      <p data-i18n="Aún no has registrado ningún personaje en tu inventario de New Eridu.">Aún no has registrado ningún personaje en tu inventario de New Eridu.</p>
-      <a href="{% url 'agent_catalog' %}" class="btn-action" data-i18n="Sincronizar mi Colección desde el Catálogo">Sincronizar mi Colección desde el Catálogo</a>
-    </div>
+  <a href="{% url 'agent_catalog' %}" class="btn-action">
+    <i class="bi bi-plus-circle"></i> <span data-i18n="Agregar más agentes">Agregar más agentes</span>
+  </a>
   {% endif %}
+</div>
+
+{% else %}
+<div class="empty-state">
+  <p data-i18n="Aún no has registrado ningún personaje en tu inventario de New Eridu.">Aún no has registrado ningún
+    personaje en tu inventario de New Eridu.</p>
+  <a href="{% url 'agent_catalog' %}" class="btn-action"
+    data-i18n="Sincronizar mi Colección desde el Catálogo">Sincronizar mi Colección desde el Catálogo</a>
+</div>
+{% endif %}
 {% endblock %}
 
 {% block extra_scripts %}
+
+<!-- OVERLAY DE CARGA -->
+<div id="loading-overlay"
+  style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.92); z-index: 999999; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center;">
+
+  <!-- Spinner animado -->
+  <div
+    style="border: 5px solid #222; border-top: 5px solid #ff2a55; border-radius: 50%; width: 65px; height: 65px; animation: spin-loader 0.8s linear infinite;">
+  </div>
+
+  <h2
+    style="margin-top: 25px; font-weight: 800; letter-spacing: 2px; color: #ff2a55; font-family: sans-serif; text-transform: uppercase;">
+    ⚡ CALCULANDO MEJORES SINERGIAS...
+  </h2>
+
+  <p
+    style="color: #bbb; max-width: 480px; font-family: sans-serif; font-size: 14px; margin-top: 10px; line-height: 1.5;">
+    Analizando combinaciones de tu colección de 53 agentes. Evaluando pasivas adicionales, atributos y composición de
+    equipos...
+  </p>
+</div>
+
+<style>
+  @keyframes spin-loader {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const overlay = document.getElementById('loading-overlay');
+
+    // Escucha el clic en el botón de sinergias o en cualquier enlace hacia recomendaciones
+    const btn = document.getElementById('btn-sinergias') ||
+      document.querySelector('a[href*="recommendation"]') ||
+      document.querySelector('a[href*="recomendacion"]');
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        overlay.style.setProperty('display', 'flex', 'important');
+      });
+    }
+  });
+</script>
+
 {% endblock %}

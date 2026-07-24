@@ -1,10 +1,13 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth import login as auth_login, logout as auth_logout
+from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from django.contrib.auth.models import User
 from .models import Agent, UserCharacter, Team
 from .utils import get_best_teams
+from .utils import get_best_teams
+from .models import Team
 
 # ==========================================
 # AUTHENTICATION VIEWS
@@ -17,7 +20,7 @@ def register(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
-            auth_login(request, user)
+            auth_login(request, user, backend='django.contrib.auth.backends.ModelBackend')
             messages.success(request, f"¡Registro exitoso! Bienvenido, {user.username}.")
             return redirect('agent_catalog')
     else:
@@ -29,6 +32,35 @@ def custom_logout(request):
     auth_logout(request)
     messages.info(request, "Has cerrado sesión correctamente.")
     return redirect('agent_catalog')
+
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('agent_catalog')
+
+    if request.method == 'POST':
+        username_or_email = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+
+        # Si el usuario escribió un correo, buscamos su nombre de usuario real
+        username = username_or_email
+        if '@' in username_or_email:
+            try:
+                user_found = User.objects.get(email__iexact=username_or_email)
+                username = user_found.username
+            except User.DoesNotExist:
+                username = username_or_email
+
+        # Autenticación
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            auth_login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+            messages.success(request, f"¡Bienvenido de nuevo, {user.username}!")
+            return redirect('agent_catalog')
+        else:
+            messages.error(request, "Usuario/correo o contraseña incorrectos.")
+
+    return render(request, 'teambuilder/login.html')
 
 
 # ==========================================
@@ -126,15 +158,6 @@ def automated_recommendation(request):
         messages.warning(request, "Necesitas al menos 3 agentes en tu colección para generar equipos.")
         return render(request, 'teambuilder/recommendations.html', {'teams': []})
 
-@login_required
-def automated_recommendation(request):
-    owned_agents_ids = UserCharacter.objects.filter(user=request.user, owned=True).values_list('agent_id', flat=True)
-    my_agents = Agent.objects.filter(id__in=owned_agents_ids).select_related('faction', 'attribute', 'specialty')
-
-    if my_agents.count() < 3:
-        messages.warning(request, "Necesitas al menos 3 agentes en tu colección para generar equipos.")
-        return render(request, 'teambuilder/recommendations.html', {'teams': []})
-
     # ── NUEVO: leer filtros del formulario ──────────────────────────────────
     required_attribute = request.GET.get('attribute', '') or None
     required_specialty = request.GET.get('specialty', '') or None
@@ -216,3 +239,20 @@ def save_team(request):
         return redirect(next_url)
 
     return redirect('automated_recommendation')
+
+@login_required
+def delete_saved_team(request, team_id):
+    if request.method == 'POST':
+        # 1. Buscamos el equipo por su ID
+        team = get_object_or_404(Team, id=team_id)
+        
+        # 2. Verificamos que el equipo pertenezca al usuario actual (o que sea admin)
+        if team.user == request.user or request.user.is_staff:
+            team_name = team.name
+            team.delete()
+            messages.success(request, f'El escuadrón "{team_name}" ha sido eliminado.')
+        else:
+            messages.error(request, 'No tienes permiso para eliminar este escuadrón.')
+            
+    # Redirigimos usando el nombre correcto de tu URL ('user_collection')
+    return redirect('user_collection')

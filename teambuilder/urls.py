@@ -13,6 +13,7 @@ urlpatterns = [
     path('equipos/guardar/', views.save_team, name='save_team'),
     
     path('registro/', views.register, name='register'),
-    path('login/', auth_views.LoginView.as_view(template_name='teambuilder/login.html'), name='login'),
+    path('login/', views.login_view, name='login'),
     path('logout/', views.custom_logout, name='logout'),
+    path('team/delete/<int:team_id>/', views.delete_saved_team, name='delete_saved_team'),
 ]
