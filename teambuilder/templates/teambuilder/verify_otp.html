@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verificación de seguridad de dos pasos para acceder a ZZZ Nexus.">
+  <link rel="icon" type="image/png" href="{{ MEDIA_URL }}favicon.png">
+  <title>Verificación de Código - ZZZ Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --panel: #131316;
+      --line: #2a2a2f;
+      --yellow: #f5d90a;
+      --magenta: #ff3864;
+      --cyan: #3ad6d9;
+      --text: #f0eee6;
+      --muted: #8a8a93;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      background-image: radial-gradient(circle, rgba(245, 217, 10, 0.07) 1px, transparent 1px);
+      background-size: 14px 14px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    /* ─── FRAME ─────────────────────────── */
+    .frame {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .channel {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .live {
+      color: var(--magenta);
+    }
+
+    .live::before {
+      content: "●";
+      margin-right: 6px;
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.2
+      }
+    }
+
+    /* ─── PANEL ─────────────────────────── */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 36px 32px 32px;
+      box-shadow: 6px 6px 0 var(--magenta);
+      position: relative;
+    }
+
+    /* ─── ESCUDO / ÍCONO ─────────────────── */
+    .otp-icon {
+      width: 64px;
+      height: 64px;
+      border: 2px solid var(--magenta);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      background: rgba(255, 56, 100, 0.08);
+      animation: pulse-ring 2s ease-in-out infinite;
+    }
+
+    .otp-icon i {
+      font-size: 28px;
+      color: var(--magenta);
+    }
+
+    @keyframes pulse-ring {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 56, 100, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(255, 56, 100, 0);
+      }
+    }
+
+    /* ─── TÍTULOS ─────────────────────────── */
+    h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 22px;
+      text-transform: uppercase;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+
+    .subtitle strong {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* ─── ALERTAS ─────────────────────────── */
+    .alert {
+      padding: 10px 14px;
+      border-radius: 3px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alert-error {
+      background: rgba(255, 56, 100, 0.1);
+      border: 1px solid rgba(255, 56, 100, 0.4);
+      color: #ff7090;
+    }
+
+    .alert-info {
+      background: rgba(58, 214, 217, 0.08);
+      border: 1px solid rgba(58, 214, 217, 0.3);
+      color: var(--cyan);
+    }
+
+    /* ─── INPUT OTP ─────────────────────────── */
+    .otp-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .otp-input-wrap {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    #otp_code {
+      width: 100%;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 14px;
+      background: #0a0a0c;
+      border: 1px solid var(--line);
+      color: var(--yellow);
+      padding: 14px 20px 14px 34px;
+      /* extra left para compensar letter-spacing */
+      border-radius: 3px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      caret-color: var(--magenta);
+    }
+
+    #otp_code:focus {
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 3px rgba(255, 56, 100, 0.12);
+    }
+
+    #otp_code::placeholder {
+      color: #3a3a45;
+      letter-spacing: 10px;
+    }
+
+    /* ─── BOTÓN ─────────────────────────── */
+    .btn-verify {
+      width: 100%;
+      padding: 13px;
+      background: var(--magenta);
+      color: #fff;
+      border: none;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-verify:hover {
+      background: #e02050;
+    }
+
+    .btn-verify:active {
+      transform: scale(0.98);
+    }
+
+    /* ─── SEPARADOR ─────────────────────────── */
+    .sep {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 22px 0 18px;
+    }
+
+    /* ─── FOOTER LINKS ─────────────────────────── */
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* ─── PROGRESS BAR DECORATIVA ─────────────── */
+    .progress-bar {
+      height: 2px;
+      background: var(--line);
+      margin: 16px 0 20px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 1px;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+      animation: scan 2.5s linear infinite;
+    }
+
+    @keyframes scan {
+      0% {
+        left: -40%;
+      }
+
+      100% {
+        left: 140%;
+      }
+    }
+
+    /* ─── CORNER DOTS DECORATIVOS ────────────── */
+    .panel::before,
+    .panel::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--magenta);
+    }
+
+    .panel::before {
+      top: -1px;
+      left: -1px;
+    }
+
+    .panel::after {
+      top: -1px;
+      right: -1px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="frame">
+
+    <!-- Barra de estado superior -->
+    <div class="channel">
+      <span class="live">VERIFICACIÓN ACTIVA</span>
+      <span>ZZZ NEXUS / SECURITY</span>
+    </div>
+
+    <div class="panel">
+
+      <!-- Ícono animado -->
+      <div class="otp-icon" aria-hidden="true">
+        <i class="ti ti-shield-lock"></i>
+      </div>
+
+      <h1>Código de Seguridad</h1>
+
+      <p class="subtitle">
+        Hemos enviado un código de 6 dígitos a:<br>
+        <strong>{{ email }}</strong>
+      </p>
+
+      <!-- Mensajes de estado -->
+      {% if messages %}
+      {% for message in messages %}
+      <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-info{% endif %}">
+        <i class="ti ti-{% if message.tags == 'error' %}alert-circle{% else %}mail{% endif %}"></i>
+        {{ message }}
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      <!-- Barra de escaneo decorativa -->
+      <div class="progress-bar" aria-hidden="true"></div>
+
+      <!-- Formulario OTP -->
+      <form method="POST" id="otp-form" autocomplete="off" novalidate>
+        {% csrf_token %}
+
+        <label class="otp-label" for="otp_code">
+          <i class="ti ti-lock"></i> &nbsp;Ingresa tu código
+        </label>
+
+        <div class="otp-input-wrap">
+          <input type="text" id="otp_code" name="otp_code" maxlength="6" minlength="6" inputmode="numeric"
+            pattern="[0-9]{6}" placeholder="000000" required autofocus aria-label="Código de verificación de 6 dígitos">
+        </div>
+
+        <button type="submit" class="btn-verify" id="btn-confirm">
+          <i class="ti ti-check"></i>
+          Confirmar Código
+        </button>
+      </form>
+
+      <hr class="sep">
+
+      <div class="footer-links">
+        <a href="{% url 'login' %}">
+          <i class="ti ti-arrow-left"></i> Volver al login
+        </a>
+        <span>·</span>
+        <a href="{% url 'register' %}">
+          <i class="ti ti-user-plus"></i> Crear cuenta
+        </a>
+      </div>
+
+    </div><!-- /.panel -->
+  </div><!-- /.frame -->
+
+  <script>
+    // Solo permitir dígitos en el campo OTP
+    document.getElementById('otp_code').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 6);
+    });
+
+    // Efecto visual al enviar el formulario
+    document.getElementById('otp-form').addEventListener('submit', function () {
+      const btn = document.getElementById('btn-confirm');
+      btn.textContent = 'Verificando...';
+      btn.disabled = true;
+    });
+  </script>
+</body>
+
+</html>

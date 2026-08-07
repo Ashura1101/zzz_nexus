@@ -4,10 +4,9 @@ from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.models import User
-from .models import Agent, UserCharacter, Team
+from django.core.mail import send_mail
+from .models import Agent, UserCharacter, Team, EmailOTP
 from .utils import get_best_teams
-from .utils import get_best_teams
-from .models import Team
 
 # ==========================================
 # AUTHENTICATION VIEWS
@@ -19,10 +18,17 @@ def register(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
         if form.is_valid():
-            user = form.save()
-            auth_login(request, user, backend='django.contrib.auth.backends.ModelBackend')
-            messages.success(request, f"¡Registro exitoso! Bienvenido, {user.username}.")
-            return redirect('agent_catalog')
+            user = form.save(commit=False)
+            user.is_active = False
+
+            # 👇 LÍNEA CLAVE: leer el email del POST y asignarlo al usuario
+            user.email = request.POST.get('email', '')
+
+            user.save()
+            request.session['pending_user_id'] = user.id
+            send_otp_email(user)
+            messages.info(request, "Hemos enviado un código de verificación a tu correo.")
+            return redirect('verify_otp')
     else:
         form = UserCreationForm()
     return render(request, 'teambuilder/register.html', {'form': form})
@@ -50,17 +56,76 @@ def login_view(request):
             except User.DoesNotExist:
                 username = username_or_email
 
-        # Autenticación
+        # Autenticación con backend que omite is_active para poder verificar el OTP
         user = authenticate(request, username=username, password=password)
 
         if user is not None:
-            auth_login(request, user, backend='django.contrib.auth.backends.ModelBackend')
-            messages.success(request, f"¡Bienvenido de nuevo, {user.username}!")
-            return redirect('agent_catalog')
+            # Enviar OTP y redirigir a verificación en lugar de hacer login directo
+            request.session['pending_user_id'] = user.id
+            send_otp_email(user)
+            messages.info(request, f"Hemos enviado un código de verificación a tu correo. Revisa la consola de Django.")
+            return redirect('verify_otp')
         else:
             messages.error(request, "Usuario/correo o contraseña incorrectos.")
 
     return render(request, 'teambuilder/login.html')
+
+
+# ==========================================
+# OTP / EMAIL VERIFICATION VIEWS
+# ==========================================
+
+def send_otp_email(user):
+    """Genera un código OTP y lo envía al correo del usuario."""
+    otp = EmailOTP.generate_code(user)
+    subject = f"⚡ Código de Verificación ZZZ Nexus: {otp.code}"
+    message = (
+        f"Hola {user.username},\n\n"
+        f"Tu código de verificación táctico para acceder a ZZZ Nexus es:\n\n"
+        f"👉 {otp.code}\n\n"
+        f"Este código expira en 10 minutos. No compartas este código con nadie."
+    )
+    send_mail(
+        subject,
+        message,
+        None,  # Toma DEFAULT_FROM_EMAIL de settings.py
+        [user.email],
+        fail_silently=False,
+    )
+
+
+def verify_otp(request):
+    """Vista que procesa la pantalla de verificación del código OTP."""
+    user_id = request.session.get('pending_user_id')
+
+    if not user_id:
+        messages.error(request, 'Sesión de verificación no encontrada. Inicia sesión o regístrate de nuevo.')
+        return redirect('login')
+
+    user = get_object_or_404(User, id=user_id)
+
+    if request.method == 'POST':
+        input_code = request.POST.get('otp_code', '').strip()
+        otp = EmailOTP.objects.filter(user=user, code=input_code).first()
+
+        if otp and otp.is_valid():
+            # Activar el usuario si estaba inactivo (registro nuevo)
+            if not user.is_active:
+                user.is_active = True
+                user.save()
+
+            # Limpiar el código OTP usado y la sesión temporal
+            otp.delete()
+            del request.session['pending_user_id']
+
+            # Iniciar sesión automáticamente
+            auth_login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+            messages.success(request, f'¡Verificación exitosa! Bienvenido, {user.username}.')
+            return redirect('user_collection')
+        else:
+            messages.error(request, 'El código ingresado es incorrecto o ha expirado.')
+
+    return render(request, 'teambuilder/verify_otp.html', {'email': user.email})
 
 
 # ==========================================
@@ -115,7 +180,7 @@ def agent_catalog(request):
     })
 
 
-# Vista 2: Mi Colección (Evolucionada a "Vitrina Personal")
+# Vista 2: Mi Colección (Evolucionada a "Vitrina Personal") 
 @login_required
 def user_collection(request):
     # 1. Obtenemos únicamente los agentes que el usuario ya posee

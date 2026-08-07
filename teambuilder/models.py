@@ -1,11 +1,14 @@
 import os
+import random
 import unicodedata
+from datetime import timedelta
 from io import BytesIO
 from PIL import Image
 from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
 from django.core.files.storage import FileSystemStorage
 from django.db import models
+from django.utils import timezone
 
 
 # --- STORAGE PERSONALIZADO ---
@@ -185,6 +188,27 @@ class EmailOrUsernameBackend(ModelBackend):
         if user.check_password(password) and self.user_can_authenticate(user):
             return user
         return None
+
+
+# ── MODELO OTP: Códigos de verificación por correo ──────────────────
+class EmailOTP(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='otp_codes')
+    code = models.CharField(max_length=6)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def is_valid(self):
+        """El código expira después de 10 minutos."""
+        return timezone.now() <= self.created_at + timedelta(minutes=10)
+
+    @classmethod
+    def generate_code(cls, user):
+        """Elimina códigos anteriores del usuario y crea uno nuevo de 6 dígitos."""
+        cls.objects.filter(user=user).delete()
+        code = str(random.randint(100000, 999999))
+        return cls.objects.create(user=user, code=code)
+
+    def __str__(self):
+        return f"OTP {self.code} → {self.user.username}"
 
 # =====================================================================
 

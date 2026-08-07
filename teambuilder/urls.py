@@ -15,5 +15,6 @@ urlpatterns = [
     path('registro/', views.register, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.custom_logout, name='logout'),
+    path('verificar-codigo/', views.verify_otp, name='verify_otp'),
     path('team/delete/<int:team_id>/', views.delete_saved_team, name='delete_saved_team'),
 ]

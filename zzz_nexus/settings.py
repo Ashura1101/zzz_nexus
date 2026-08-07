@@ -145,3 +145,21 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'agent_catalog'
 LOGOUT_REDIRECT_URL = 'agent_catalog'
 
+
+# ==========================================
+# CONFIGURACIÓN PARA ENVIAR CORREOS CON GMAIL
+# ==========================================
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+# Tu dirección de Gmail desde la que se enviarán los códigos:
+EMAIL_HOST_USER = 'yefersonclisanchez1309@gmail.com'
+
+# Pega aquí las 16 letras que copiaste de Google (contraseña de aplicación):
+EMAIL_HOST_PASSWORD = 'Pegar clave aqui'
+
+# Nombre y correo remitente que verá quien se registre:
+DEFAULT_FROM_EMAIL = 'ZZZ Nexus Security <yefersonclisanchez1309@gmail.com>'    
+

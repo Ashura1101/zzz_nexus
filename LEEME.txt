@@ -1,0 +1,36 @@
+==================================================
+PROYECTO FINAL: ZZZ NEXUS
+Estudiante: Yeferson Clisanchez y Pablo Perez
+Materia: Programación / PROG-NO-N2-2026-1-MC-B
+==================================================
+
+1. DATOS DE ACCESO PARA EVALUACIÓN:
+--------------------------------------------------
+- Usuario de prueba (Ya verificado): profesor_evaluacion
+- Contraseña: Evaluacion2026*
+
+2. INSTRUCCIONES DE EJECUCIÓN LOCAL:
+--------------------------------------------------
+1. Abrir la terminal dentro de esta carpeta.
+2. Instalar Django si no se posee:
+   pip install django
+3. Iniciar el servidor de desarrollo:
+   python manage.py runserver
+4. Abrir en el navegador: http://127.0.0.1:8000/
+
+3. NOTA SOBRE LA VERIFICACIÓN OTP POR CORREO:
+--------------------------------------------------
+Para garantizar una experiencia de evaluación fluida y sin complicaciones:
+
+- La credencial SMTP (Contraseña de Aplicación de Google de 16 caracteres) 
+  se ha dejado PRECONFIGURADA directamente en 'zzz_nexus/settings.py'.
+
+- PRUEBA DE REGISTRO NUEVO: Si desea verificar el envío real de correos, 
+  puede ir a /registro/ y registrar un usuario usando cualquier correo real. 
+  El servidor despachará el código OTP de 6 dígitos automáticamente.
+
+- ACCESO RÁPIDO SIN VERIFICACIÓN: Si prefiere evaluar la plataforma de inmediato 
+  sin registrarse ni revisar correos, utilice la cuenta previamente validada:
+    * Usuario: profesor_evaluacion
+    * Contraseña: Evaluacion2026*
+==================================================
